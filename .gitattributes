@@ -1,0 +1,9 @@
+# Preserve source documents and frozen experimental artifacts byte-for-byte.
+# Their original whitespace is data, not source formatting.
+data/raw/** -text -whitespace
+data/corpus/** -text -whitespace
+annotations/*.csv -text -whitespace
+outputs/** -text -whitespace
+cache/llm*/** -text
+config/** -text
+reports/FREEZE.sha256 -text

@@ -1,0 +1,57 @@
+# Credentials and local settings
+.env
+.env.*
+*.env
+.envrc
+.aws/
+.ssh/
+credentials*
+secrets*
+*.pem
+*.key
+
+# Python environments and generated caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+*.egg-info/
+
+# Keep only reviewed, frozen experiment records in cache
+/cache/*
+!/cache/llm/
+!/cache/llm_e1_v2/
+!/cache/llm_e1_v2_fixtures/
+!/cache/llm_e1_v2_fixtures_r2/
+/cache/llm/*
+!/cache/llm/*.json
+/cache/llm_e1_v2/*
+!/cache/llm_e1_v2/*.json
+/cache/llm_e1_v2_fixtures/*
+!/cache/llm_e1_v2_fixtures/*.json
+/cache/llm_e1_v2_fixtures_r2/*
+!/cache/llm_e1_v2_fixtures_r2/*.json
+
+# OS, editor, temporary and build files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+*.log
+tmp/
+temp/
+node_modules/
+build/
+dist/
