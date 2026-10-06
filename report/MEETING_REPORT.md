@@ -1,6 +1,6 @@
 # Causal RAG feasibility MVP: meeting report
 
-Duke × BNY capstone · run date 2026-10-05 · all numbers come from `outputs/` (run 2)
+Duke × BNY capstone · v1 run date 2026-10-05 · reviewed 2026-10-06 from saved artifacts only; sections 4–5 describe v1, with exploratory E1 v2 reviewed in section 10
 
 ## 1. Purpose
 
@@ -57,7 +57,7 @@ The references show that each mechanism exists **in general**. Whether a mechani
 | Directly relevant chunks per edge (E1, E2, E3, E4, E5) | 1, 3, 2, 3, 0 (out of 20 shared) | 3, 4, 0, 4, 2 (out of 4 each) |
 | Future chunks retrieved | 0 | 0 |
 
-**Future-exclusion check passed.** Without the filter, the ordinary query would have returned 5 future chunks (from the August retail release and the July minutes), and the E3 and E5 edge queries 3 more. So the filter does real work here.
+**Future-exclusion check passed.** Without the filter, the ordinary query would have returned 5 future chunks (from the August retail release and the July minutes), and the E3 and E5 edge queries 3 more. This supports future-document exclusion in this saved case, not correctness of every timestamp or removal of model training knowledge. A separate session re-check was reported as 16/16 passed, but is unverifiable because the execution log is unavailable; see `reports/verification/PROVENANCE.md`.
 
 ### Assessment (3 repeats per condition, identical inputs)
 
@@ -70,6 +70,8 @@ The references show that each mechanism exists **in general**. Whether a mechani
 | Repeatability: edges with identical labels across all 3 runs | 0.80 | **1.00** |
 | Pairwise label agreement (Fleiss κ, 5 items, unstable) | 0.87 (κ 0.76) | 1.00 (κ 1.00) |
 
+Repeat agreement measures consistency across calls, not correctness. Quote validity and the mechanical label–evidence check do not establish that a passage semantically supports the edge; relevance and evidence labels still need human review.
+
 **Labels** (graph-guided, identical in all 3 repeats; ordinary in brackets):
 
 - **E1** consumption → earnings: graph-guided **supported (+1), with conflicting evidence** [ordinary: insufficient, ×3]
@@ -80,7 +82,7 @@ The references show that each mechanism exists **in general**. Whether a mechani
 
 **Pathway status** (illustrative):
 
-- **P1 earnings:** `chain_incomplete` [+1, 0]. E1 has evidence, but nothing in the corpus links earnings to equity prices.
+- **P1 earnings:** `chain_incomplete` [+1, 0]. E1 was labelled supported in v1, but its past-sales evidence does not satisfy the revised forward-guidance criteria. The supplied excerpts did not establish the earnings-to-equity-price link.
 - **P2 rates:** `chain_broken` [0, +1, −1]. It is not a complete chain, and no pathway is treated as proven.
 
 ### Controls
@@ -93,9 +95,11 @@ The references show that each mechanism exists **in general**. Whether a mechani
 
 ## 5. Example evidence (verbatim, validated)
 
-**E1, supported with conflict (graph-guided).**
+**E1, labelled supported with conflict in v1 (graph-guided; interpretation error).**
 - Support: *"Global comparable sales increased 11.7%, reflecting strong comparable sales across all segments:"* and *"Consolidated revenues increased 14% (14% in constant currencies)."* (`D17_mcdonalds_q2_2023_8k#c001`)
 - Against: *"Comparable sales for the second quarter of fiscal 2023 decreased 2.0%, and comparable sales in the U.S. decreased 2.0%."* (`D14_homedepot_q2fy23_8k#c000`, filed 06:18 ET on the event day)
+
+These quotes describe realised sales, not an explicit consumer-demand link to improved forward guidance. Falling sales alongside weak demand do not by themselves contradict a positive demand-to-earnings relationship.
 
 Ordinary retrieval surfaced only indirect evidence for this edge (a Beige Book line on manufacturers' revenue and Home Depot's EPS table row) and abstained.
 
@@ -141,11 +145,36 @@ Caveat: this shows co-movement in the May–June intermeeting period. It does no
 
 ## 9. Should we expand to more events?
 
-**Yes, conditionally.** The mechanics worked end to end: point-in-time filtering, traceable verbatim citations (100% valid under graph-guided retrieval), explicit conflict surfacing, sensible abstention, injection resistance, and perfect repeatability for graph-guided labels. On the same budget, graph-guided retrieval doubled the share of directly relevant slots (14/20 vs 7/20). It also produced more specific, more stable judgements, with the caveat that those relevance grades are model-provisional.
+**A second-event validation is justified; superiority and scaling readiness are not established.** Saved v1 results show 14/20 versus 7/20 slots graded directly relevant by the model, and greater repeat agreement for graph-guided labels. Those provisional grades, the tiny sample, differing call structures and E1 interpretation error prevent a conclusion that graph-guided retrieval is better. Agreement can repeat an error.
 
-Before scaling, do these four things:
+Before broader expansion, human-review the labels and fix the question definitions before a new event is assessed. Add suitable pre-cutoff sources for any market-reaction questions.
 
-1. Human-review the annotation sheets for this event, to confirm or correct the provisional relevance grades.
-2. Rewrite the edge questions so each targets a single node pair, and pre-register them.
-3. Add a pre-cutoff market-commentary source, so E2 and E5 can be assessed.
-4. Template the per-event pipeline (registry → fetch → run). Then run 5–10 retail-sales releases with different surprise signs, and compare labels across events rather than reading any single one.
+## 10. Reviewed exploratory E1 v2 findings
+
+E1 v2 requires a source to explicitly attribute improved forward earnings or revenue guidance to stronger consumer demand. Historical sales growth alone does not qualify. Stronger demand without improved guidance counts as contradicted only with a stated offsetting mechanism. Earlier disclosures are context, not reactions to the retail-sales surprise. This definition and the graph-guided query were revised after inspecting v1, so the current event is not an independent validation. Ordinary v2 also assesses E1 alone rather than all five edges in one call.
+
+Both conditions returned `insufficient_evidence` in all three saved repeats. No qualifying link was found in the reviewed material. Coca-Cola's quoted guidance explanation refers to first-half results and business resiliency without an explicit demand attribution. No saved systematic audit covers all searchable and omitted text; absence throughout the corpus and a primarily corpus-based explanation are not established.
+
+### Real-data v2 quote count: 21 occurrences, not 20
+
+Count every entry in `supporting_evidence`, `contradicting_evidence` and `context_evidence` in `outputs/v2_e1/assessments.json`, across both conditions and repeats r0–r2. Retain repeated citations; exclude v1 and synthetic fixtures. Do not count explanatory prose as quotes.
+
+| condition | r0 | r1 | r2 | total |
+|---|---|---|---|---|
+| ordinary | 3 | 3 | 3 | 9 |
+| graph-guided | 4 | 4 | 4 | 12 |
+| total | 7 | 7 | 7 | **21** |
+
+All 21 entries are context evidence, with no supporting or contradicting entries. All match the cited saved chunks under whitespace and typographic-quote normalization, with matching document IDs. The six cached raw assessments contain the same citation entries. There are 12 distinct exact `(doc_id, chunk_id, quote)` triples; deduplication is a different measure. The retrieval budget of 20 chunks is not the quote count. There is no basis for reporting 20 quote occurrences from these records.
+
+### Synthetic tests and their limits
+
+r1 passed 2/3 fixtures. The explicit-support case failed because the assessor treated its fictional marker as a reason to abstain. r2 was a revision after seeing r1: it instructed the assessor to accept the fictional statements as premises rather than assess authenticity. Expected labels were recorded before r2 calls and kept out of assessor inputs. r2 passed 3/3, with one call per fixture. This is not an independent test designed before r1. It tests interpretation of controlled scenarios, not real-document retrieval, causal validity, or real-world false-negative risk.
+
+### Status and next validation
+
+The frozen `outputs/v2_e1/retrieval_and_status.json` retains stale PENDING entries. Its separate reviewed companion, `outputs/v2_e1/retrieval_and_status_reviewed.json`, preserves all retrieval fields and reconciles the six statuses with completed saved assessments and matching cache records. Original experiment outputs and `reports/FREEZE.sha256` remain intact. Across v1, real-data v2 and synthetic runs there are 53 saved calls, costing approximately $1.3370356; the 41-call figure above refers to v1.
+
+Repeat agreement is not correctness. Semantic support, human-reviewed accuracy, false-negative risk, generalization, causal identification, portfolio benefit and graph-guided superiority remain unproven.
+
+Fix an event-selection rule and choose a second retail-sales event before examining its documents. Before model calls, freeze the criteria and queries, and have a reviewer identify a real pre-cutoff passage explicitly connecting stronger demand to improved guidance, with its expected label withheld from the model. Run three repeats per condition in that future validation. Success requires both conditions to retrieve and correctly cite the passage and return its expected label across repeats. Disclose screening or event replacement if no qualifying passage is available. This would test that example, not establish general superiority.
