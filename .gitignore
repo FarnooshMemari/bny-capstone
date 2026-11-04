@@ -1,0 +1,11 @@
+# External checkouts and data: never committed (pinned + hash-verified, see docs/REPRODUCIBILITY.md)
+external/
+outputs/runs/
+*.xlsx
+*.parquet
+_licensed/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

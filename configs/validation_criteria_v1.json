@@ -1,0 +1,33 @@
+{
+  "_comment": "Empirical evidence classification criteria. Registered 2026-11-04, before any Phase 1 estimate was computed. Supported / Contradicted / Insufficient describe statistical evidence about an edge or path in historical data; none of them establishes causation. Changing a threshold creates a new version; thresholds are never tuned on results.",
+  "version": "1.0",
+  "registered": "2026-11-04",
+  "sample_start": "2015-02-01",
+  "edge": {
+    "alpha": 0.05,
+    "multiple_testing": "Holm-Bonferroni across all testable primary edge and total-effect tests at the same cutoff",
+    "min_n": 36,
+    "placebo_alpha": 0.10,
+    "permutation_draws": 2000,
+    "permutation_alpha": 0.05,
+    "robustness_sign_share_min": 0.75,
+    "walkforward_sign_share_min": 0.75,
+    "walkforward_min_cutoffs": 12,
+    "equivalence_ci_level": 0.90,
+    "supported_if": "n >= min_n AND estimated sign == hypothesised sign AND Holm p < alpha AND permutation p < permutation_alpha AND every placebo p >= placebo_alpha AND robustness sign share >= min AND walk-forward sign share >= min (over >= walkforward_min_cutoffs earlier cutoffs)",
+    "contradicted_if": "n >= min_n AND every placebo p >= placebo_alpha AND EITHER (estimated sign opposite AND Holm p < alpha AND permutation p < permutation_alpha) OR (the equivalence_ci_level CI lies inside +/- min_effect: no material effect)",
+    "insufficient_otherwise": "including: data unavailable, n < min_n, not significant, placebo failure, unstable sign. Missing data is never treated as contradicting evidence."
+  },
+  "path": {
+    "bootstrap_draws": 2000,
+    "bootstrap_ci": 0.95,
+    "supported_if": "every edge Supported AND total effect has the hypothesised sign with Holm p < alpha AND the bootstrap CI of the indirect (product) effect excludes 0 with the hypothesised sign AND treatment timestamps precede every outcome measurement",
+    "contradicted_if": "any edge Contradicted, OR the total effect is significant (Holm p < alpha) with the opposite sign",
+    "insufficient_otherwise": "including any edge Insufficient or blocked by data"
+  },
+  "primary_window": [0, 0],
+  "robustness_windows": [[0, 1], [0, 5], [0, 21]],
+  "placebo_windows": [[-1, -1], [-5, -1]],
+  "hac": "Newey-West; lags = max(floor(4 (n/100)^(2/9)), ceil(window length / median event spacing in trading days))",
+  "seed": 20261104
+}

@@ -1,0 +1,1599 @@
+{
+ "cutoff": "2019-02-28 20:00:00-05:00",
+ "multiple_testing": {
+  "method": "holm",
+  "family": [
+   "M1.E1",
+   "M1.E2",
+   "M1.T",
+   "M2.E2",
+   "M3.E1"
+  ],
+  "p_adjusted": {
+   "M2.E2": 6.834319225699215e-29,
+   "M1.E2": 5.944756205309499e-23,
+   "M1.E1": 0.5602992794136903,
+   "M3.E1": 0.5602992794136903,
+   "M1.T": 0.5602992794136903
+  },
+  "bh_q": {
+   "M1.T": 0.29872532637544535,
+   "M3.E1": 0.28730129775976976,
+   "M1.E1": 0.28730129775976976,
+   "M1.E2": 3.715472628318437e-23,
+   "M2.E2": 6.834319225699215e-29
+  }
+ },
+ "interpretation": "Empirical association in historical data under the stated criteria. Not a causal identification: statistical significance, mediation and literature citations do not establish causation.",
+ "mechanisms": {
+  "M1": {
+   "label": "CPI surprise -> 10y Treasury yield -> IEF return",
+   "trigger": "CPI",
+   "asset": "IEF",
+   "treatment_definition": "Headline CPI MoM: (Bloomberg ACTUAL_RELEASE - BN_SURVEY_MEDIAN), standardised by the prior 12 releases' mean and SD",
+   "tests": {
+    "M1.E1": {
+     "edge_id": "M1.E1",
+     "from": "treatment",
+     "to": "UST10Y",
+     "expected_sign": 1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "treatment",
+     "unit": "bp per 1 SD surprise",
+     "note": null,
+     "min_effect": 0.5,
+     "testable": true,
+     "primary": {
+      "beta": 0.6873934696707716,
+      "se": 0.5127354002051969,
+      "t": 1.3406397713044125,
+      "p": 0.1867664264712301,
+      "n": 49,
+      "r2": 0.07617407994160363,
+      "hac_lags": 3,
+      "controls": [
+       "c_industrial_production",
+       "c_retail_sales"
+      ],
+      "ci90": [
+       -0.17370840661640363,
+       1.548495345957947
+      ],
+      "ci95": [
+       -0.3453086374816924,
+       1.7200955768232356
+      ]
+     },
+     "dropped_missing": 2,
+     "sample_first": "2015-02-26",
+     "sample_last": "2019-02-13",
+     "permutation_p": 0.22988505747126436,
+     "placebos": {
+      "placebo_pre[-1, -1]": {
+       "beta": 0.3897005880924693,
+       "p": 0.367978666942115,
+       "n": 48
+      },
+      "placebo_pre[-5, -1]": {
+       "beta": 2.128226516551025,
+       "p": 0.0031766090180424733,
+       "n": 48
+      }
+     },
+     "robustness": {
+      "rob_window[0, 1]": {
+       "beta": 1.2745366038646206,
+       "p": 0.0008399560027349161,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_window[0, 5]": {
+       "beta": -1.6451933205519838,
+       "p": 0.030161010397918585,
+       "n": 49,
+       "sign_match": false
+      },
+      "rob_window[0, 21]": {
+       "beta": -0.8281368611946721,
+       "p": 0.6445005510757452,
+       "n": 48,
+       "sign_match": false
+      },
+      "rob_exclude_fomc": {
+       "beta": 0.7691812746666349,
+       "p": 0.09682931205975387,
+       "n": 45,
+       "sign_match": true
+      },
+      "rob_alt_core CPI surprise": {
+       "beta": 0.8794256148360704,
+       "p": 0.17732507535568517,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_no_controls": {
+       "beta": 0.6186037366888819,
+       "p": 0.13560514543505423,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_training": {
+       "beta": 0.6873934696707716,
+       "p": 0.1867664264712301,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_development": null
+     },
+     "robustness_sign_share": 0.7142857142857143,
+     "walkforward": [
+      {
+       "cutoff": "2018-01-31",
+       "beta": 0.2822585767465119,
+       "p": 0.5183266323521476,
+       "n": 36,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-02-28",
+       "beta": 0.6511204052028134,
+       "p": 0.22356217051336624,
+       "n": 37,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-03-29",
+       "beta": 0.6480807735915617,
+       "p": 0.22651368652872514,
+       "n": 38,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-04-30",
+       "beta": 0.6540829923968166,
+       "p": 0.22069906066392542,
+       "n": 39,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-05-31",
+       "beta": 0.6946447258606755,
+       "p": 0.19845861368811732,
+       "n": 40,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-06-29",
+       "beta": 0.6948262618177817,
+       "p": 0.1971745499352665,
+       "n": 41,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-07-31",
+       "beta": 0.6798589213931333,
+       "p": 0.19643148559289123,
+       "n": 42,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-08-31",
+       "beta": 0.6693179988693666,
+       "p": 0.20677418143645782,
+       "n": 43,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-09-28",
+       "beta": 0.6495968142825964,
+       "p": 0.209558998952907,
+       "n": 44,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-10-31",
+       "beta": 0.7607595023450827,
+       "p": 0.1581363855392948,
+       "n": 45,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-11-30",
+       "beta": 0.7532523563659967,
+       "p": 0.16072333491821736,
+       "n": 46,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-12-31",
+       "beta": 0.7631603524072513,
+       "p": 0.15425514327736756,
+       "n": 47,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-01-31",
+       "beta": 0.751765380430662,
+       "p": 0.15957336069466316,
+       "n": 48,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-02-28",
+       "beta": 0.6873934696707716,
+       "p": 0.1867664264712301,
+       "n": 49,
+       "sign_match": true
+      }
+     ],
+     "walkforward_sign_share": 1.0,
+     "classification": "Insufficient",
+     "reasons": [
+      "holm_significant",
+      "permutation_significant",
+      "placebos_pass",
+      "robust_sign"
+     ],
+     "criteria": {
+      "n_ge_min": true,
+      "sign_match": true,
+      "holm_significant": false,
+      "permutation_significant": false,
+      "placebos_pass": false,
+      "robust_sign": false,
+      "walkforward_stable": true,
+      "no_material_effect": "False"
+     },
+     "p_holm": 0.5602992794136903
+    },
+    "M1.E2": {
+     "edge_id": "M1.E2",
+     "from": "UST10Y",
+     "to": "IEF",
+     "expected_sign": -1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "event_days",
+     "unit": "% return per 1 bp yield change",
+     "note": "close to a duration identity; support here says nothing about the macro trigger",
+     "min_effect": 0.01,
+     "testable": true,
+     "primary": {
+      "beta": -0.07311045913562902,
+      "se": 0.0036894266929415557,
+      "t": -19.816211357580475,
+      "p": 1.4861890513273748e-23,
+      "n": 49,
+      "r2": 0.9220887341597732,
+      "hac_lags": 3,
+      "controls": [
+       "c_industrial_production",
+       "c_retail_sales",
+       "c_treatment_z"
+      ],
+      "ci90": [
+       -0.07930954446147476,
+       -0.06691137380978329
+      ],
+      "ci95": [
+       -0.08054601006087073,
+       -0.06567490821038732
+      ]
+     },
+     "dropped_missing": 2,
+     "sample_first": "2015-02-26",
+     "sample_last": "2019-02-13",
+     "permutation_p": 0.0004997501249375312,
+     "placebos": {
+      "placebo_lead1": {
+       "beta": 0.0007396155770902828,
+       "p": 0.738422407397839,
+       "n": 1010
+      }
+     },
+     "robustness": {
+      "rob_all_days": {
+       "beta": -0.07351548600561753,
+       "p": 0.0,
+       "n": 1011,
+       "sign_match": true
+      },
+      "rob_window[0, 1]": {
+       "beta": -0.07622861236896461,
+       "p": 6.1542416472972074e-30,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_exclude_fomc": {
+       "beta": -0.06850566996704897,
+       "p": 2.346775620518138e-27,
+       "n": 45,
+       "sign_match": true
+      },
+      "rob_no_controls": {
+       "beta": -0.07282112506103311,
+       "p": 1.3793784798218518e-25,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_training": {
+       "beta": -0.07311045913562902,
+       "p": 1.4861890513273748e-23,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_development": null
+     },
+     "robustness_sign_share": 1.0,
+     "walkforward": [
+      {
+       "cutoff": "2018-01-31",
+       "beta": -0.0746758837076558,
+       "p": 2.123839411838915e-17,
+       "n": 36,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-02-28",
+       "beta": -0.07464320316487072,
+       "p": 8.539612373153707e-19,
+       "n": 37,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-03-29",
+       "beta": -0.07427648186079226,
+       "p": 3.301901435522327e-19,
+       "n": 38,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-04-30",
+       "beta": -0.0742706234079186,
+       "p": 1.382983568708586e-19,
+       "n": 39,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-05-31",
+       "beta": -0.07414209886068368,
+       "p": 5.3235900854549366e-20,
+       "n": 40,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-06-29",
+       "beta": -0.07414976777464342,
+       "p": 2.5481531713430075e-20,
+       "n": 41,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-07-31",
+       "beta": -0.0742162043057236,
+       "p": 1.0082680059431133e-20,
+       "n": 42,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-08-31",
+       "beta": -0.0738936818445168,
+       "p": 1.0886653655540202e-21,
+       "n": 43,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-09-28",
+       "beta": -0.07391982292528851,
+       "p": 4.47802199378713e-22,
+       "n": 44,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-10-31",
+       "beta": -0.072291829140409,
+       "p": 5.32544721832681e-21,
+       "n": 45,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-11-30",
+       "beta": -0.07236166978788836,
+       "p": 1.4741213372445852e-21,
+       "n": 46,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-12-31",
+       "beta": -0.07277665613691436,
+       "p": 2.347063570649566e-22,
+       "n": 47,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-01-31",
+       "beta": -0.07293254848978,
+       "p": 5.296147198682527e-23,
+       "n": 48,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-02-28",
+       "beta": -0.07311045913562902,
+       "p": 1.4861890513273748e-23,
+       "n": 49,
+       "sign_match": true
+      }
+     ],
+     "walkforward_sign_share": 1.0,
+     "classification": "Supported",
+     "reasons": [],
+     "criteria": {
+      "n_ge_min": true,
+      "sign_match": true,
+      "holm_significant": true,
+      "permutation_significant": true,
+      "placebos_pass": true,
+      "robust_sign": true,
+      "walkforward_stable": true,
+      "no_material_effect": "False"
+     },
+     "p_holm": 5.944756205309499e-23
+    },
+    "M1.T": {
+     "edge_id": "M1.T",
+     "from": "treatment",
+     "to": "IEF",
+     "expected_sign": -1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "treatment",
+     "unit": "% return per 1 SD surprise",
+     "note": null,
+     "min_effect": 0.02,
+     "testable": true,
+     "primary": {
+      "beta": -0.040234371105704894,
+      "se": 0.03827038566555212,
+      "t": -1.0513186738517923,
+      "p": 0.29872532637544535,
+      "n": 49,
+      "r2": 0.06679935951714244,
+      "hac_lags": 3,
+      "controls": [
+       "c_industrial_production",
+       "c_retail_sales"
+      ],
+      "ci90": [
+       -0.10450670511980312,
+       0.02403796290839333
+      ],
+      "ci95": [
+       -0.11731488456847038,
+       0.03684614235706059
+      ]
+     },
+     "dropped_missing": 0,
+     "sample_first": "2015-02-26",
+     "sample_last": "2019-02-13",
+     "permutation_p": 0.36231884057971014,
+     "placebos": {
+      "placebo_pre[-1, -1]": {
+       "beta": -0.04305233975098471,
+       "p": 0.2122427744614703,
+       "n": 49
+      },
+      "placebo_pre[-5, -1]": {
+       "beta": -0.2111300576346177,
+       "p": 4.0025084616064024e-05,
+       "n": 49
+      }
+     },
+     "robustness": {
+      "rob_window[0, 1]": {
+       "beta": -0.08128221157882543,
+       "p": 0.0025541418761424405,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_window[0, 5]": {
+       "beta": 0.13040639200482307,
+       "p": 0.029663329622223424,
+       "n": 49,
+       "sign_match": false
+      },
+      "rob_window[0, 21]": {
+       "beta": 0.08788036816663831,
+       "p": 0.542420156996526,
+       "n": 48,
+       "sign_match": false
+      },
+      "rob_exclude_fomc": {
+       "beta": -0.04943552021677834,
+       "p": 0.13139927875168556,
+       "n": 45,
+       "sign_match": true
+      },
+      "rob_alt_core CPI surprise": {
+       "beta": -0.06137435656228542,
+       "p": 0.21922150832060364,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_no_controls": {
+       "beta": -0.03395648143514444,
+       "p": 0.2845965605643214,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_training": {
+       "beta": -0.040234371105704894,
+       "p": 0.29872532637544535,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_subperiod_development": null
+     },
+     "robustness_sign_share": 0.7142857142857143,
+     "walkforward": [
+      {
+       "cutoff": "2018-01-31",
+       "beta": -0.01533954861760295,
+       "p": 0.662652208094544,
+       "n": 36,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-02-28",
+       "beta": -0.04280454093509443,
+       "p": 0.3023742817742511,
+       "n": 37,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-03-29",
+       "beta": -0.04266999556460395,
+       "p": 0.30394016756980435,
+       "n": 38,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-04-30",
+       "beta": -0.04299892119111243,
+       "p": 0.2982038416821185,
+       "n": 39,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-05-31",
+       "beta": -0.045194346692245105,
+       "p": 0.2756579392755107,
+       "n": 40,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-06-29",
+       "beta": -0.045482700044097636,
+       "p": 0.2708264550928609,
+       "n": 41,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-07-31",
+       "beta": -0.04331502224022716,
+       "p": 0.28133124333650944,
+       "n": 42,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-08-31",
+       "beta": -0.0426112719892595,
+       "p": 0.29224378177727145,
+       "n": 43,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-09-28",
+       "beta": -0.04076284622425527,
+       "p": 0.3024633389070769,
+       "n": 44,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-10-31",
+       "beta": -0.04586947422292429,
+       "p": 0.25225119576926397,
+       "n": 45,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-11-30",
+       "beta": -0.04517444318842666,
+       "p": 0.25821426518020013,
+       "n": 46,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-12-31",
+       "beta": -0.04654974602359002,
+       "p": 0.24192109626271083,
+       "n": 47,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-01-31",
+       "beta": -0.04551331453302303,
+       "p": 0.25167997542596315,
+       "n": 48,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-02-28",
+       "beta": -0.040234371105704894,
+       "p": 0.29872532637544535,
+       "n": 49,
+       "sign_match": true
+      }
+     ],
+     "walkforward_sign_share": 1.0,
+     "classification": "Insufficient",
+     "reasons": [
+      "holm_significant",
+      "permutation_significant",
+      "placebos_pass",
+      "robust_sign"
+     ],
+     "criteria": {
+      "n_ge_min": true,
+      "sign_match": true,
+      "holm_significant": false,
+      "permutation_significant": false,
+      "placebos_pass": false,
+      "robust_sign": false,
+      "walkforward_stable": true,
+      "no_material_effect": "False"
+     },
+     "p_holm": 0.5602992794136903
+    }
+   },
+   "path_classification": "Insufficient",
+   "path_reasons": [
+    "M1.E1: Insufficient (holm_significant, permutation_significant, placebos_pass, robust_sign)",
+    "M1.T: total effect not significant with the hypothesised sign"
+   ],
+   "path_diagnostics": {
+    "mediation": {
+     "a": 0.6873934696707719,
+     "b": -0.07311045913562907,
+     "indirect": -0.05025565217446325,
+     "direct": 0.010021281068758325,
+     "total_implied": -0.04023437110570492,
+     "share_mediated": 1.2490726409623782,
+     "ci95": [
+      -0.14335783374941796,
+      0.042031586972934326
+     ],
+     "draws": 2000,
+     "seed": 20261104,
+     "n": 49
+    },
+    "competing_mediator_UST2Y": {
+     "a": 0.7052536889393,
+     "b": -0.08016566782962566,
+     "indirect": -0.056537132963126055,
+     "direct": 0.01630276185742113,
+     "total_implied": -0.04023437110570492,
+     "share_mediated": 1.4051948970344295,
+     "ci95": [
+      -0.12577342148320006,
+      0.04043660550436184
+     ],
+     "draws": 2000,
+     "seed": 20261104,
+     "n": 49
+    },
+    "competing_riskoff_vix_control": {
+     "beta_without_vix": -0.040234371105704894,
+     "beta_with_vix": -0.02614009915183538,
+     "p_with_vix": 0.38595976550543415,
+     "note": "VIX change is post-treatment: a diagnostic, not a control for identification"
+    },
+    "temporal_order": {
+     "treatment_before_close_all_events": true,
+     "mediator_vs_outcome": "simultaneous (both at the close): ordering not identified by timing"
+    }
+   },
+   "causal_validation": "not established"
+  },
+  "M2": {
+   "label": "Credit conditions -> credit spread (Baa-10y proxy) -> LQD return",
+   "trigger": "CREDIT_CONDITIONS",
+   "asset": "LQD",
+   "treatment_definition": "No pinned, point-in-time series measures credit-conditions shocks (e.g. Fed SLOOS, Chicago Fed NFCI credit subindex). Not substituted without a documented, approved data change.",
+   "tests": {
+    "M2.E1": {
+     "edge_id": "M2.E1",
+     "from": "treatment",
+     "to": "IG_SPREAD",
+     "expected_sign": 1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "blocked",
+     "unit": null,
+     "note": null,
+     "min_effect": null,
+     "testable": false,
+     "reason": "data_unavailable: no pinned credit-conditions series",
+     "classification": "Insufficient",
+     "reasons": [
+      "data_unavailable: no pinned credit-conditions series"
+     ],
+     "criteria": {}
+    },
+    "M2.E2": {
+     "edge_id": "M2.E2",
+     "from": "IG_SPREAD",
+     "to": "LQD",
+     "expected_sign": -1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "all_days",
+     "unit": "% return per 1 bp spread change",
+     "note": "IG_SPREAD is the BAA10Y PROXY (Moody's Baa minus 10y Treasury), not an IG OAS; the 10y yield change is controlled so the spread coefficient is not the duration effect",
+     "min_effect": 0.01,
+     "testable": true,
+     "primary": {
+      "beta": -0.036121431596917275,
+      "se": 0.00309594159601731,
+      "t": -11.667349165560715,
+      "p": 1.3668638451398432e-29,
+      "n": 1009,
+      "r2": 0.7324423121310901,
+      "hac_lags": 6,
+      "controls": [
+       "v_UST10Y"
+      ],
+      "ci90": [
+       -0.04121849607162306,
+       -0.03102436712221149
+      ],
+      "ci95": [
+       -0.042196674875016896,
+       -0.030046188318817654
+      ]
+     },
+     "dropped_missing": 34,
+     "sample_first": "2015-02-02",
+     "sample_last": "2019-02-27",
+     "permutation_p": 0.0004997501249375312,
+     "placebos": {
+      "placebo_lead1": {
+       "beta": -0.0133714757386974,
+       "p": 0.00012473323858801583,
+       "n": 1001
+      }
+     },
+     "robustness": {
+      "rob_exclude_fomc": {
+       "beta": -0.038111906113718105,
+       "p": 3.388794587333707e-34,
+       "n": 977,
+       "sign_match": true
+      },
+      "rob_no_controls": {
+       "beta": 0.00568101522099215,
+       "p": 0.2898887544967418,
+       "n": 1009,
+       "sign_match": false
+      },
+      "rob_subperiod_training": {
+       "beta": -0.036121431596917275,
+       "p": 1.3668638451398432e-29,
+       "n": 1009,
+       "sign_match": true
+      },
+      "rob_subperiod_development": null
+     },
+     "robustness_sign_share": 0.6666666666666666,
+     "walkforward": [
+      {
+       "cutoff": "2015-03-31",
+       "beta": 0.012439557761471463,
+       "p": 0.3710901184523522,
+       "n": 40,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2015-04-30",
+       "beta": -0.00504906674544536,
+       "p": 0.7287110486856445,
+       "n": 61,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-05-29",
+       "beta": -0.009003861420453183,
+       "p": 0.39782094941184304,
+       "n": 81,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-06-30",
+       "beta": -0.011766817946337027,
+       "p": 0.2288163095899187,
+       "n": 103,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-07-31",
+       "beta": -0.0101857843783072,
+       "p": 0.2560380796166302,
+       "n": 125,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-08-31",
+       "beta": -0.011433453538217944,
+       "p": 0.10226448316782308,
+       "n": 146,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-09-30",
+       "beta": -0.012291033182261425,
+       "p": 0.047607750089795536,
+       "n": 167,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-10-30",
+       "beta": -0.015946181448523857,
+       "p": 0.010229276624466113,
+       "n": 187,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-11-30",
+       "beta": -0.01517381092618722,
+       "p": 0.010159640640200484,
+       "n": 203,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2015-12-31",
+       "beta": -0.01828630180956766,
+       "p": 0.0014304434932209786,
+       "n": 227,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-01-29",
+       "beta": -0.021051136939703424,
+       "p": 0.00012560990778633462,
+       "n": 246,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-02-29",
+       "beta": -0.02033076258411849,
+       "p": 7.311033214308808e-05,
+       "n": 266,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-03-31",
+       "beta": -0.025041281548286082,
+       "p": 1.9980720954080593e-05,
+       "n": 288,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-04-29",
+       "beta": -0.026014671639735545,
+       "p": 3.42932143991945e-06,
+       "n": 309,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-05-31",
+       "beta": -0.02535933914722239,
+       "p": 4.400668627323813e-06,
+       "n": 330,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-06-30",
+       "beta": -0.02676265724986543,
+       "p": 1.7064877532907e-07,
+       "n": 352,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-07-29",
+       "beta": -0.026341365014266694,
+       "p": 4.388311845503677e-08,
+       "n": 372,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-08-31",
+       "beta": -0.027525807810000715,
+       "p": 4.343253645423279e-09,
+       "n": 395,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-09-30",
+       "beta": -0.027581649976157176,
+       "p": 3.007418853192148e-09,
+       "n": 416,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-10-31",
+       "beta": -0.027379900911638926,
+       "p": 3.0915261648145975e-09,
+       "n": 421,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-11-30",
+       "beta": -0.027379900911638926,
+       "p": 3.0915261648145975e-09,
+       "n": 421,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-12-30",
+       "beta": -0.027379900911638926,
+       "p": 3.0915261648145975e-09,
+       "n": 421,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-01-31",
+       "beta": -0.027379900911638926,
+       "p": 3.0915261648145975e-09,
+       "n": 421,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-02-28",
+       "beta": -0.027379900911638926,
+       "p": 3.0915261648145975e-09,
+       "n": 421,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-03-31",
+       "beta": -0.02722653352597957,
+       "p": 2.0778541390202885e-11,
+       "n": 537,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-04-28",
+       "beta": -0.026861081229089392,
+       "p": 2.1013595622553543e-11,
+       "n": 556,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-05-31",
+       "beta": -0.026762984638715147,
+       "p": 6.701888216281397e-12,
+       "n": 578,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-06-30",
+       "beta": -0.026674433481683302,
+       "p": 4.504436042096537e-12,
+       "n": 599,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-07-31",
+       "beta": -0.026630946718148644,
+       "p": 2.9236180585223386e-12,
+       "n": 620,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-08-31",
+       "beta": -0.02726429442055748,
+       "p": 1.07939464807234e-12,
+       "n": 643,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-09-29",
+       "beta": -0.027489134601942244,
+       "p": 3.7501588132990583e-13,
+       "n": 663,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-10-31",
+       "beta": -0.027485760349283437,
+       "p": 1.5486403935055938e-13,
+       "n": 683,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-11-30",
+       "beta": -0.02777944092167762,
+       "p": 3.6583739466290414e-14,
+       "n": 702,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-12-29",
+       "beta": -0.028231540461695764,
+       "p": 5.54291877444976e-15,
+       "n": 722,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-01-31",
+       "beta": -0.02881020101046957,
+       "p": 8.317793031170999e-16,
+       "n": 743,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-02-28",
+       "beta": -0.030322083484865044,
+       "p": 5.263028100056162e-17,
+       "n": 762,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-03-29",
+       "beta": -0.031325615881322426,
+       "p": 5.2541853451613225e-18,
+       "n": 783,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-04-30",
+       "beta": -0.031703431140956306,
+       "p": 1.267009421090996e-18,
+       "n": 804,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-05-31",
+       "beta": -0.03245888333843482,
+       "p": 1.2826312326593157e-20,
+       "n": 826,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-06-29",
+       "beta": -0.03250306059827049,
+       "p": 2.6192874384373184e-21,
+       "n": 847,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-07-31",
+       "beta": -0.03306192486733138,
+       "p": 2.3515134764839617e-22,
+       "n": 868,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-08-31",
+       "beta": -0.033264255267753534,
+       "p": 4.11297874699393e-23,
+       "n": 891,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-09-28",
+       "beta": -0.033529607243178904,
+       "p": 7.076612847056716e-24,
+       "n": 910,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-10-31",
+       "beta": -0.03404490615014689,
+       "p": 4.386651089521748e-25,
+       "n": 931,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-11-30",
+       "beta": -0.03520162705103411,
+       "p": 1.4608967200841344e-26,
+       "n": 950,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-12-31",
+       "beta": -0.03498621774889594,
+       "p": 3.1224655834484712e-27,
+       "n": 969,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-01-31",
+       "beta": -0.03634655380852795,
+       "p": 4.9203923573784307e-29,
+       "n": 990,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-02-28",
+       "beta": -0.036121431596917275,
+       "p": 1.3668638451398432e-29,
+       "n": 1009,
+       "sign_match": true
+      }
+     ],
+     "walkforward_sign_share": 0.9791666666666666,
+     "classification": "Insufficient",
+     "reasons": [
+      "placebos_pass",
+      "robust_sign"
+     ],
+     "criteria": {
+      "n_ge_min": true,
+      "sign_match": true,
+      "holm_significant": true,
+      "permutation_significant": true,
+      "placebos_pass": false,
+      "robust_sign": false,
+      "walkforward_stable": true,
+      "no_material_effect": "False"
+     },
+     "p_holm": 6.834319225699215e-29
+    }
+   },
+   "path_classification": "Insufficient",
+   "path_reasons": [
+    "M2.E1: Insufficient (data_unavailable: no pinned credit-conditions series)",
+    "M2.E2: Insufficient (placebos_pass, robust_sign)"
+   ],
+   "path_diagnostics": {},
+   "causal_validation": "not established"
+  },
+  "M3": {
+   "label": "Growth surprises -> SPY return",
+   "trigger": "GROWTH",
+   "asset": "SPY",
+   "treatment_definition": "Pooled growth releases (NFP, advance retail sales, industrial production, ISM manufacturing): each release's prior-12 standardised surprise is one event",
+   "tests": {
+    "M3.E1": {
+     "edge_id": "M3.E1",
+     "from": "treatment",
+     "to": "SPY",
+     "expected_sign": 1,
+     "cutoff": "2019-02-28 20:00:00-05:00",
+     "kind": "treatment",
+     "unit": "% return per 1 SD surprise",
+     "note": "sign is state dependent in the literature (good news can be bad news when policy is expected to react)",
+     "min_effect": 0.02,
+     "testable": true,
+     "primary": {
+      "beta": 0.10102283999496925,
+      "se": 0.08385568379158297,
+      "t": 1.2047226309197354,
+      "p": 0.2298410382078158,
+      "n": 195,
+      "r2": 0.029161502154708252,
+      "hac_lags": 4,
+      "controls": [
+       "c_ahe",
+       "c_cpi",
+       "c_industrial_production",
+       "c_ism_manufacturing",
+       "c_nfp",
+       "c_ppi",
+       "c_retail_sales"
+      ],
+      "ci90": [
+       -0.037597912362352603,
+       0.2396435923522911
+      ],
+      "ci95": [
+       -0.06440766254823133,
+       0.2664533425381698
+      ]
+     },
+     "dropped_missing": 0,
+     "sample_first": "2015-02-02",
+     "sample_last": "2019-02-15",
+     "permutation_p": 0.08045977011494253,
+     "placebos": {
+      "placebo_pre[-1, -1]": {
+       "beta": -0.05541401245831879,
+       "p": 0.17584834088295284,
+       "n": 195
+      },
+      "placebo_pre[-5, -1]": {
+       "beta": -0.06960381721890486,
+       "p": 0.518710994383858,
+       "n": 195
+      }
+     },
+     "robustness": {
+      "rob_window[0, 1]": {
+       "beta": -0.024569022380424667,
+       "p": 0.7734861992449655,
+       "n": 195,
+       "sign_match": false
+      },
+      "rob_window[0, 5]": {
+       "beta": -0.05232538972416349,
+       "p": 0.6757274902688178,
+       "n": 195,
+       "sign_match": false
+      },
+      "rob_window[0, 21]": {
+       "beta": 0.25782073335924327,
+       "p": 0.2860236991792146,
+       "n": 191,
+       "sign_match": true
+      },
+      "rob_exclude_fomc": {
+       "beta": 0.10002531882453392,
+       "p": 0.25261714891757125,
+       "n": 185,
+       "sign_match": true
+      },
+      "rob_alt_NFP only": {
+       "beta": 0.24732803329458378,
+       "p": 0.16619699918477904,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_alt_ISM only": {
+       "beta": 0.2470254625132766,
+       "p": 0.06105947019161269,
+       "n": 49,
+       "sign_match": true
+      },
+      "rob_alt_retail sales only": {
+       "beta": -0.08453552021512527,
+       "p": 0.26000451950388875,
+       "n": 48,
+       "sign_match": false
+      },
+      "rob_alt_IP only": {
+       "beta": -0.007304327553926106,
+       "p": 0.943911557637397,
+       "n": 49,
+       "sign_match": false
+      },
+      "rob_no_controls": {
+       "beta": 0.08300352877174366,
+       "p": 0.2727655194367077,
+       "n": 195,
+       "sign_match": true
+      },
+      "rob_subperiod_training": {
+       "beta": 0.10102283999496925,
+       "p": 0.2298410382078158,
+       "n": 195,
+       "sign_match": true
+      },
+      "rob_subperiod_development": null
+     },
+     "robustness_sign_share": 0.6,
+     "walkforward": [
+      {
+       "cutoff": "2015-10-30",
+       "beta": -0.11955283872523578,
+       "p": 0.5227229571395411,
+       "n": 36,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2015-11-30",
+       "beta": -0.08563893184834345,
+       "p": 0.6300691389263111,
+       "n": 40,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2015-12-31",
+       "beta": -0.17923184450836044,
+       "p": 0.28230781046396075,
+       "n": 44,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2016-01-29",
+       "beta": -0.30257174319015767,
+       "p": 0.08387019271571367,
+       "n": 48,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2016-02-29",
+       "beta": -0.05975251097902302,
+       "p": 0.7805638216484457,
+       "n": 52,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2016-03-31",
+       "beta": 0.028183241816413324,
+       "p": 0.9047483528934946,
+       "n": 56,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-04-29",
+       "beta": 0.018626268618948852,
+       "p": 0.9357011363655771,
+       "n": 60,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-05-31",
+       "beta": -0.05072770882181335,
+       "p": 0.7955309891354966,
+       "n": 64,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2016-06-30",
+       "beta": -0.03161620170382738,
+       "p": 0.8533250891719721,
+       "n": 68,
+       "sign_match": false
+      },
+      {
+       "cutoff": "2016-07-29",
+       "beta": 0.0030575716088977536,
+       "p": 0.9828729141767135,
+       "n": 72,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-08-31",
+       "beta": 0.01207920879038343,
+       "p": 0.9286542651775017,
+       "n": 76,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-09-30",
+       "beta": 0.013934215565306239,
+       "p": 0.9126914638762453,
+       "n": 80,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-10-31",
+       "beta": 0.013497210544490747,
+       "p": 0.9151957532206079,
+       "n": 84,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-11-30",
+       "beta": 0.01583457274126307,
+       "p": 0.899432503590224,
+       "n": 88,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2016-12-30",
+       "beta": 0.0349620416633577,
+       "p": 0.7931041059213866,
+       "n": 92,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-01-31",
+       "beta": 0.0376914239986151,
+       "p": 0.7733486171194791,
+       "n": 96,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-02-28",
+       "beta": 0.019410062640626658,
+       "p": 0.8809597824596356,
+       "n": 100,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-03-31",
+       "beta": 0.030220815808133933,
+       "p": 0.8119967515975276,
+       "n": 104,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-04-28",
+       "beta": 0.032309240441798545,
+       "p": 0.794484446505321,
+       "n": 108,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-05-31",
+       "beta": 0.027412099895738045,
+       "p": 0.8104021340177604,
+       "n": 112,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-06-30",
+       "beta": 0.02903384526660686,
+       "p": 0.7956664839700252,
+       "n": 116,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-07-31",
+       "beta": 0.02698402994929326,
+       "p": 0.8012491760313001,
+       "n": 120,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-08-31",
+       "beta": 0.02949518102605717,
+       "p": 0.7768054121164778,
+       "n": 124,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-09-29",
+       "beta": 0.04283672431037989,
+       "p": 0.6449370956951048,
+       "n": 128,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-10-31",
+       "beta": 0.040971897363688364,
+       "p": 0.6345577328410642,
+       "n": 132,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-11-30",
+       "beta": 0.04092687948812569,
+       "p": 0.6231869078369131,
+       "n": 136,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2017-12-29",
+       "beta": 0.033737992461961526,
+       "p": 0.6719867815897773,
+       "n": 140,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-01-31",
+       "beta": 0.03758816534920939,
+       "p": 0.6307018939694233,
+       "n": 144,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-02-28",
+       "beta": 0.010033848736614946,
+       "p": 0.9002635956156068,
+       "n": 148,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-03-29",
+       "beta": 0.020422850033192975,
+       "p": 0.789538355027727,
+       "n": 152,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-04-30",
+       "beta": 0.048104554123441653,
+       "p": 0.5563759466062992,
+       "n": 156,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-05-31",
+       "beta": 0.04346002198270142,
+       "p": 0.5892129269201214,
+       "n": 160,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-06-29",
+       "beta": 0.052901552036587626,
+       "p": 0.5030743209136215,
+       "n": 164,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-07-31",
+       "beta": 0.05364321090138053,
+       "p": 0.49542336893647065,
+       "n": 168,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-08-31",
+       "beta": 0.051196507528140214,
+       "p": 0.5060014700663877,
+       "n": 172,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-09-28",
+       "beta": 0.046800074270995765,
+       "p": 0.5319226542469154,
+       "n": 176,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-10-31",
+       "beta": 0.05260128988652621,
+       "p": 0.47599017286598905,
+       "n": 180,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-11-30",
+       "beta": 0.04612919944562981,
+       "p": 0.5233709391562783,
+       "n": 184,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2018-12-31",
+       "beta": 0.058451341101461315,
+       "p": 0.4286184304505641,
+       "n": 188,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-01-31",
+       "beta": 0.11993949280279576,
+       "p": 0.1873827764487547,
+       "n": 191,
+       "sign_match": true
+      },
+      {
+       "cutoff": "2019-02-28",
+       "beta": 0.10102283999496925,
+       "p": 0.2298410382078158,
+       "n": 195,
+       "sign_match": true
+      }
+     ],
+     "walkforward_sign_share": 0.8292682926829268,
+     "classification": "Insufficient",
+     "reasons": [
+      "holm_significant",
+      "permutation_significant",
+      "robust_sign"
+     ],
+     "criteria": {
+      "n_ge_min": true,
+      "sign_match": true,
+      "holm_significant": false,
+      "permutation_significant": false,
+      "placebos_pass": true,
+      "robust_sign": false,
+      "walkforward_stable": true,
+      "no_material_effect": "False"
+     },
+     "p_holm": 0.5602992794136903
+    }
+   },
+   "path_classification": "Insufficient",
+   "path_reasons": [
+    "M3.E1: Insufficient (holm_significant, permutation_significant, robust_sign)"
+   ],
+   "path_diagnostics": {},
+   "causal_validation": "not established"
+  }
+ }
+}

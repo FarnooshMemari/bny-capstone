@@ -1,0 +1,79 @@
+{
+  "_comment": "Phase 1 candidate mechanisms. KG concepts are exact node names in the CauseTrace claims graph (lower-cased), matched exactly as in ProtoFin concepts_v1; trigger and asset concept lists are taken from concepts_v1 so the KG retrieval and the empirical test refer to the same nodes. Each edge maps to precisely defined observable series. Registered 2026-11-04 before any estimate was computed.",
+  "version": "1.0",
+  "registered": "2026-11-04",
+  "mechanisms": {
+    "M1": {
+      "label": "CPI surprise -> 10y Treasury yield -> IEF return",
+      "trigger": "CPI",
+      "asset": "IEF",
+      "kg": {
+        "cause": ["inflation", "cpi inflation", "unexpected inflation", "inflation surprises", "inflation expectations"],
+        "mediator": ["bond yields", "long-term interest rates", "treasury yields", "government bond yields", "interest rates"],
+        "outcome": ["bond yields", "long-term interest rates", "treasury yields", "government bond yields", "term premium", "term structure of interest rates", "bond prices", "bond returns"]
+      },
+      "treatment": {"type": "release_surprise", "indicators": ["cpi"], "variable": "z",
+                    "definition": "Headline CPI MoM: (Bloomberg ACTUAL_RELEASE - BN_SURVEY_MEDIAN), standardised by the prior 12 releases' mean and SD"},
+      "alternative_treatments": [{"indicators": ["core_cpi"], "label": "core CPI surprise"}],
+      "same_day_controls": ["ppi", "retail_sales", "nfp", "industrial_production", "ism_manufacturing"],
+      "edges": [
+        {"id": "M1.E1", "from": "treatment", "to": "UST10Y", "expected_sign": 1, "min_effect": 0.5, "unit": "bp per 1 SD surprise",
+         "kg_from": "cause", "kg_to": "mediator"},
+        {"id": "M1.E2", "from": "UST10Y", "to": "IEF", "expected_sign": -1, "min_effect": 0.01, "unit": "% return per 1 bp yield change",
+         "kg_from": "mediator", "kg_to": "outcome", "note": "close to a duration identity; support here says nothing about the macro trigger"}
+      ],
+      "total": {"from": "treatment", "to": "IEF", "expected_sign": -1, "min_effect": 0.02, "unit": "% return per 1 SD surprise"}
+    },
+    "M2": {
+      "label": "Credit conditions -> credit spread (Baa-10y proxy) -> LQD return",
+      "trigger": "CREDIT_CONDITIONS",
+      "asset": "LQD",
+      "kg": {
+        "cause": ["credit conditions", "credit supply", "lending standards", "financial conditions", "credit constraints"],
+        "mediator": ["credit spreads", "corporate bond spreads", "default risk", "risk premia"],
+        "outcome": ["credit spreads", "corporate bond spreads", "default risk", "risk premia", "bond prices"]
+      },
+      "treatment": {"type": "unavailable",
+                    "definition": "No pinned, point-in-time series measures credit-conditions shocks (e.g. Fed SLOOS, Chicago Fed NFCI credit subindex). Not substituted without a documented, approved data change.",
+                    "blocked_reason": "data_unavailable"},
+      "same_day_controls": [],
+      "edges": [
+        {"id": "M2.E1", "from": "treatment", "to": "IG_SPREAD", "expected_sign": 1, "kg_from": "cause", "kg_to": "mediator",
+         "blocked_reason": "data_unavailable: no pinned credit-conditions series"},
+        {"id": "M2.E2", "from": "IG_SPREAD", "to": "LQD", "expected_sign": -1, "min_effect": 0.01, "unit": "% return per 1 bp spread change",
+         "sample": "all_trading_days", "controls": ["UST10Y"], "kg_from": "mediator", "kg_to": "outcome",
+         "note": "IG_SPREAD is the BAA10Y PROXY (Moody's Baa minus 10y Treasury), not an IG OAS; the 10y yield change is controlled so the spread coefficient is not the duration effect"}
+      ],
+      "total": null
+    },
+    "M3": {
+      "label": "Growth surprises -> SPY return",
+      "trigger": "GROWTH",
+      "asset": "SPY",
+      "kg": {
+        "cause": ["economic growth", "output growth", "business cycle", "employment", "industrial production", "retail sales", "consumption", "consumer spending", "output"],
+        "mediator": [],
+        "outcome": ["stock prices", "stock returns", "equity returns", "equity prices", "stock market returns"]
+      },
+      "treatment": {"type": "release_surprise", "indicators": ["nfp", "retail_sales", "industrial_production", "ism_manufacturing"], "variable": "z",
+                    "definition": "Pooled growth releases (NFP, advance retail sales, industrial production, ISM manufacturing): each release's prior-12 standardised surprise is one event"},
+      "alternative_treatments": [{"indicators": ["nfp"], "label": "NFP only"}, {"indicators": ["ism_manufacturing"], "label": "ISM only"},
+                                 {"indicators": ["retail_sales"], "label": "retail sales only"}, {"indicators": ["industrial_production"], "label": "IP only"}],
+      "same_day_controls": ["ahe", "cpi", "ppi"],
+      "edges": [
+        {"id": "M3.E1", "from": "treatment", "to": "SPY", "expected_sign": 1, "min_effect": 0.02, "unit": "% return per 1 SD surprise",
+         "kg_from": "cause", "kg_to": "outcome", "note": "sign is state dependent in the literature (good news can be bad news when policy is expected to react)"}
+      ],
+      "total": null
+    }
+  },
+  "variables": {
+    "UST10Y": {"kind": "level", "scale": 100, "unit": "bp"},
+    "UST2Y": {"kind": "level", "scale": 100, "unit": "bp"},
+    "IG_SPREAD": {"kind": "level", "scale": 100, "unit": "bp"},
+    "VIX": {"kind": "level", "scale": 1, "unit": "index points"},
+    "SPY": {"kind": "price", "scale": 100, "unit": "% log return"},
+    "IEF": {"kind": "price", "scale": 100, "unit": "% log return"},
+    "LQD": {"kind": "price", "scale": 100, "unit": "% log return"}
+  }
+}

@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.11"
+      - run: uv sync --frozen
+      # Unit, statistical and leakage tests on synthetic data. Integration tests skip without `causal-rag bootstrap`.
+      - run: uv run pytest -q -p no:warnings

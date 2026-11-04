@@ -1,0 +1,21 @@
+{
+  "_comment": "Historical experiment protocol, preserved from ProtoFin. The protected window is SEALED: loaders truncate every input before it, and any request touching it raises SealedWindowError. Phase 1 never scores investment performance.",
+  "version": "1.0",
+  "created": "2026-11-04",
+  "windows": {
+    "training": {"start": "2015-02", "end": "2019-02", "purpose": "historical estimation / burn-in"},
+    "development": {"start": "2019-03", "end": "2022-12", "purpose": "implementation, testing, validation"},
+    "protected_test": {"start": "2023-01", "end": "2026-08", "purpose": "SEALED - never evaluated in Phase 1"}
+  },
+  "sealed_from": "2023-01-01",
+  "decision_rule": {
+    "frequency": "monthly",
+    "day": "last common trading day of SPY, IEF and LQD in the month (ProtoFin stage2 convention)",
+    "cutoff_local_time": "20:00",
+    "timezone": "America/New_York"
+  },
+  "financial_horizon": "1M",
+  "graph_vintage_rule": "decision year Y uses claims from papers with year <= Y-1 (ProtoFin concepts_v1)",
+  "document_rule": "a document is eligible only if available_at <= decision cutoff (ProtoFin corpus manifest)",
+  "estimation_rule": "an event contributes to an estimate at cutoff T only if every observation in its outcome window, and the treatment itself, were available at or before T"
+}

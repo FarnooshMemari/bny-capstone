@@ -1,0 +1,14 @@
+{
+  "_comment": "Agent run configuration. Prompts, schemas, limits, seeds and temperatures are ProtoFin AP3 protocol 1.1 (native_backtest/ap3/limits_v1.json), unchanged. The provider is configurable; engineering_mock is deterministic and its outputs are never findings. Paid providers refuse while ProtoFin's project budget (config/budget_v1.json) is $0.",
+  "version": "1.0",
+  "provider": "engineering_mock",
+  "providers": {
+    "engineering_mock": "deterministic mock (CI, development); outputs are labelled MOCK",
+    "ollama": "free local inference (ProtoFin pinned qwen3:4b); set AP3_OLLAMA_URLS",
+    "hf_endpoint": "paid; refuses at $0 budget",
+    "bedrock": "paid; refuses at $0 budget"
+  },
+  "variant": "reduced_evidence",
+  "allowed_variants": ["reduced_evidence", "historical_documents", "reduced_evidence_policy_proxy"],
+  "variant_note": "reduced_evidence is the primary Phase 1 configuration because the BLS document families are blocked (HTTP 403). historical_documents runs only on a complete corpus, or explicitly labelled as partial with allow_incomplete_corpus."
+}
