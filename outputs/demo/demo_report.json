@@ -1,12 +1,12 @@
 {
  "title": "BNY Causal RAG - Phase 1 development demonstration",
- "generated_utc": "2026-11-04T15:38:23.578307+00:00",
+ "generated_utc": "2026-11-04T16:12:45.392016+00:00",
  "protected_window": "sealed, never opened",
  "agent_provider": "engineering_mock",
  "components": {
   "upstream_pins": {
    "executed": true,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "result": {
     "protofin_commit": "5d845e2cabf33b58c185a580c287de28507f45eb",
     "causetrace_commit": "82abe0ac1f816cff4b5c51a9c23fb5bd3dfab267",
@@ -46,7 +46,7 @@
   },
   "bloomberg_events": {
    "executed": true,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "result": {
     "workbook_sha256": "646659645244e6d6ed478ab82f75c62fc8f8b0c112c1021d75b9afd8e77e57d1",
     "events_file": "external/derived/bloomberg_release_events.parquet",
@@ -174,7 +174,7 @@
   },
   "kg_mechanism_confirmation": {
    "executed": true,
-   "seconds": 7.6,
+   "seconds": 9.9,
    "result": {
     "M1@2018": {
      "vintage_year": 2018,
@@ -964,7 +964,7 @@
   },
   "document_retrieval_examples": {
    "executed": true,
-   "seconds": 1.3,
+   "seconds": 1.2,
    "result": {
     "FOMC@2022-06": {
      "cutoff": "2022-06-30 20:00:00-04:00",
@@ -1102,7 +1102,7 @@
   },
   "empirical_validation_training_end": {
    "executed": true,
-   "seconds": 2.6,
+   "seconds": 2.8,
    "result": {
     "cutoff": "2019-02-28 20:00:00-05:00",
     "multiple_testing": {
@@ -2705,7 +2705,7 @@
   },
   "empirical_validation_development_end": {
    "executed": true,
-   "seconds": 1.0,
+   "seconds": 1.1,
    "result": {
     "cutoff": "2022-12-30 20:00:00-05:00",
     "multiple_testing": {
@@ -5928,7 +5928,7 @@
   },
   "walkforward_development": {
    "executed": true,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "result": {
     "M1.E1": {
      "cutoffs": 47,
@@ -5972,9 +5972,586 @@
     }
    }
   },
+  "sensitivity_M1_development_end": {
+   "executed": true,
+   "seconds": 0.2,
+   "result": {
+    "cutoff": "2022-12-30 20:00:00-05:00",
+    "label": "CPI surprise -> 10y Treasury yield -> IEF return",
+    "status": "exploratory sensitivity; registered classifications unchanged",
+    "outcomes": {
+     "UST10Y": {
+      "primary": {
+       "beta": 1.504491992710185,
+       "se": 0.633468122378556,
+       "p": 0.01969593459431067,
+       "n": 93,
+       "ci95": [
+        0.2458043267277561,
+        2.763179658692614
+       ]
+      },
+      "subperiods": {
+       "2015-02..2019-02": {
+        "beta": 0.6873934696707716,
+        "se": 0.5127354002051969,
+        "p": 0.1867664264712301,
+        "n": 49,
+        "ci95": [
+         -0.3453086374816924,
+         1.7200955768232356
+        ]
+       },
+       "2019-03..2020-12": {
+        "beta": 0.40629531853729867,
+        "se": 0.9767676720625847,
+        "p": 0.682357225235849,
+        "n": 20,
+        "ci95": [
+         -1.6458174118939162,
+         2.4584080489685136
+        ]
+       },
+       "2021-01..2022-12": {
+        "beta": 3.237332395468795,
+        "se": 1.6019861243186355,
+        "p": 0.055633873193383226,
+        "n": 24,
+        "ci95": [
+         -0.0849834829115732,
+         6.559648273849163
+        ]
+       },
+       "excluding 2021-2022": {
+        "beta": 0.5788124079286732,
+        "se": 0.4547070914143003,
+        "p": 0.2075753602394924,
+        "n": 69,
+        "ci95": [
+         -0.32930036154949427,
+         1.4869251774068406
+        ]
+       },
+       "excluding 2020-03..06": {
+        "beta": 1.4564621795394919,
+        "se": 0.6559138933386727,
+        "p": 0.029044547464629,
+        "n": 89,
+        "ci95": [
+         0.1523296353457717,
+         2.7605947237332122
+        ]
+       }
+      },
+      "leave_one_year_out": {
+       "2015": {
+        "beta": 1.5329012798039963,
+        "se": 0.6464739688580979,
+        "p": 0.020199500003427476,
+        "n": 82,
+        "ci95": [
+         0.24587047383979166,
+         2.819932085768201
+        ]
+       },
+       "2016": {
+        "beta": 1.8533031730745329,
+        "se": 0.7454824241357934,
+        "p": 0.015083588717903391,
+        "n": 81,
+        "ci95": [
+         0.3688580193293465,
+         3.3377483268197192
+        ]
+       },
+       "2017": {
+        "beta": 1.6572918229972342,
+        "se": 0.7558846518842542,
+        "p": 0.03136222648332501,
+        "n": 81,
+        "ci95": [
+         0.15213318752609406,
+         3.162450458468374
+        ]
+       },
+       "2018": {
+        "beta": 1.381724586976072,
+        "se": 0.6741677254557381,
+        "p": 0.04381615418563494,
+        "n": 81,
+        "ci95": [
+         0.039285140433343635,
+         2.7241640335188
+        ]
+       },
+       "2019": {
+        "beta": 1.8842026729305505,
+        "se": 0.6756478827406939,
+        "p": 0.00666417564017447,
+        "n": 81,
+        "ci95": [
+         0.5388158566882881,
+         3.229589489172813
+        ]
+       },
+       "2020": {
+        "beta": 1.4803110755812323,
+        "se": 0.7341148513871026,
+        "p": 0.047150590833248254,
+        "n": 83,
+        "ci95": [
+         0.01909201530471427,
+         2.94153013585775
+        ]
+       },
+       "2021": {
+        "beta": 1.4727807424105854,
+        "se": 0.7846089828334265,
+        "p": 0.064293699401603,
+        "n": 81,
+        "ci95": [
+         -0.08957534331768469,
+         3.0351368281388558
+        ]
+       },
+       "2022": {
+        "beta": 0.8283270189585898,
+        "se": 0.3782390106220109,
+        "p": 0.031554846682275685,
+        "n": 81,
+        "ci95": [
+         0.07515692655015682,
+         1.5814971113670229
+        ]
+       }
+      },
+      "influence": {
+       "top5_events": [
+        "2022-11-10",
+        "2016-05-17",
+        "2017-04-17",
+        "2019-10-10",
+        "2018-02-14"
+       ],
+       "without_top5": {
+        "beta": 1.3533188569699606,
+        "se": 0.332202291953646,
+        "p": 0.00010436532283655978,
+        "n": 88,
+        "ci95": [
+         0.6926981677994536,
+         2.0139395461404677
+        ]
+       }
+      },
+      "median_regression": {
+       "beta": 1.2295459463809808,
+       "p": 0.030868447502754835,
+       "n": 93
+      },
+      "winsorised_z_2.5": {
+       "beta": 1.7499130067457336,
+       "se": 0.8182805509379262,
+       "p": 0.03521366401655947,
+       "n": 93,
+       "ci95": [
+        0.12400698181180991,
+        3.375819031679657
+       ]
+      },
+      "inflation_regime": {
+       "definition": "mean of previous 12 CPI MoM prints > 0.25% (ex ante)",
+       "events_in_regime": 20,
+       "regime_dates": [
+        "2017-04-17",
+        "2022-12-13"
+       ],
+       "beta_normal": 0.8146741580729894,
+       "interaction": 3.3758192195043972,
+       "interaction_p": 0.09248965055291655,
+       "beta_in_regime_only": {
+        "beta": 5.757226161722395,
+        "se": 2.2306047084075162,
+        "p": 0.01942737915860317,
+        "n": 20,
+        "ci95": [
+         1.0510615999358768,
+         10.463390723508912
+        ]
+       },
+       "beta_outside_regime_only": {
+        "beta": 0.8134018849934941,
+        "se": 0.400665353945727,
+        "p": 0.04620069892956184,
+        "n": 73,
+        "ci95": [
+         0.014096374147147483,
+         1.6127073958398408
+        ]
+       }
+      },
+      "windows": {
+       "(0, 0)": {
+        "beta": 1.504491992710185,
+        "se": 0.633468122378556,
+        "p": 0.01969593459431067,
+        "n": 93,
+        "ci95": [
+         0.2458043267277561,
+         2.763179658692614
+        ]
+       },
+       "(0, 1)": {
+        "beta": 1.4361605921243439,
+        "se": 0.5617283958649294,
+        "p": 0.012302061812485672,
+        "n": 91,
+        "ci95": [
+         0.3196645804994662,
+         2.5526566037492215
+        ]
+       },
+       "(-1, 0)": {
+        "beta": 2.0215331513266452,
+        "se": 0.6639388387482204,
+        "p": 0.00307147725181,
+        "n": 92,
+        "ci95": [
+         0.7020942262145309,
+         3.3409720764387596
+        ]
+       },
+       "(0, 5)": {
+        "beta": 0.30128395802394226,
+        "se": 1.0389808176206015,
+        "p": 0.772505852376001,
+        "n": 93,
+        "ci95": [
+         -1.7631487957838132,
+         2.3657167118316975
+        ]
+       },
+       "(0, 21)": {
+        "beta": -1.4463576619777652,
+        "se": 1.953501586897019,
+        "p": 0.46110223754463225,
+        "n": 89,
+        "ci95": [
+         -5.3304421744109325,
+         2.4377268504554026
+        ]
+       }
+      },
+      "pre_trend_control": {
+       "beta": 1.5578157062428857,
+       "se": 0.6388314814585235,
+       "p": 0.01682851424973506,
+       "n": 90,
+       "ci95": [
+        0.2876475733727737,
+        2.8279838391129974
+       ]
+      }
+     },
+     "IEF": {
+      "primary": {
+       "beta": -0.12175485794592428,
+       "se": 0.048279702675279174,
+       "p": 0.013412211264035873,
+       "n": 95,
+       "ci95": [
+        -0.21765655636222225,
+        -0.0258531595296263
+       ]
+      },
+      "subperiods": {
+       "2015-02..2019-02": {
+        "beta": -0.040234371105704894,
+        "se": 0.03827038566555212,
+        "p": 0.29872532637544535,
+        "n": 49,
+        "ci95": [
+         -0.11731488456847038,
+         0.03684614235706059
+        ]
+       },
+       "2019-03..2020-12": {
+        "beta": -0.06642187270537439,
+        "se": 0.07126600673036333,
+        "p": 0.36243793864532475,
+        "n": 22,
+        "ci95": [
+         -0.21508015777751538,
+         0.0822364123667666
+        ]
+       },
+       "2021-01..2022-12": {
+        "beta": -0.2592298226138946,
+        "se": 0.12482452265098205,
+        "p": 0.04970920316510087,
+        "n": 24,
+        "ci95": [
+         -0.5181000383537422,
+         -0.00035960687404695824
+        ]
+       },
+       "excluding 2021-2022": {
+        "beta": -0.05102084084759499,
+        "se": 0.03584565132002103,
+        "p": 0.15927537073229495,
+        "n": 71,
+        "ci95": [
+         -0.12256906033783486,
+         0.02052737864264488
+        ]
+       },
+       "excluding 2020-03..06": {
+        "beta": -0.11323301822584608,
+        "se": 0.04961060420156052,
+        "p": 0.024902572538737903,
+        "n": 91,
+        "ci95": [
+         -0.21183946599150533,
+         -0.014626570460186838
+        ]
+       }
+      },
+      "leave_one_year_out": {
+       "2015": {
+        "beta": -0.12382091865997501,
+        "se": 0.04921283353450905,
+        "p": 0.013869342308833854,
+        "n": 84,
+        "ci95": [
+         -0.2217575785332856,
+         -0.025884258786664407
+        ]
+       },
+       "2016": {
+        "beta": -0.1493408797589893,
+        "se": 0.05623093456607086,
+        "p": 0.009566438891572014,
+        "n": 83,
+        "ci95": [
+         -0.26126575528746165,
+         -0.03741600423051694
+        ]
+       },
+       "2017": {
+        "beta": -0.1375997763849862,
+        "se": 0.05714687320677624,
+        "p": 0.018378861371552604,
+        "n": 83,
+        "ci95": [
+         -0.2513477821734085,
+         -0.023851770596563904
+        ]
+       },
+       "2018": {
+        "beta": -0.11524282900543831,
+        "se": 0.051332044079577276,
+        "p": 0.02756114763452846,
+        "n": 83,
+        "ci95": [
+         -0.21741670693517512,
+         -0.013068951075701482
+        ]
+       },
+       "2019": {
+        "beta": -0.15025641545875423,
+        "se": 0.0519792548449882,
+        "p": 0.004961536926789282,
+        "n": 83,
+        "ci95": [
+         -0.2537185341925664,
+         -0.046794296724942036
+        ]
+       },
+       "2020": {
+        "beta": -0.11369297170946524,
+        "se": 0.056355273702259484,
+        "p": 0.04704646167064151,
+        "n": 83,
+        "ci95": [
+         -0.2258653380977041,
+         -0.001520605321226401
+        ]
+       },
+       "2021": {
+        "beta": -0.11595410194251848,
+        "se": 0.05983867783229488,
+        "p": 0.05622356388841243,
+        "n": 83,
+        "ci95": [
+         -0.23506001081370276,
+         0.003151806928665804
+        ]
+       },
+       "2022": {
+        "beta": -0.07324331494007218,
+        "se": 0.030549396225204348,
+        "p": 0.018866142533162277,
+        "n": 83,
+        "ci95": [
+         -0.13405036707893367,
+         -0.012436262801210685
+        ]
+       }
+      },
+      "influence": {
+       "top5_events": [
+        "2022-11-10",
+        "2017-04-17",
+        "2016-05-17",
+        "2019-10-10",
+        "2022-12-13"
+       ],
+       "without_top5": {
+        "beta": -0.1125911438432887,
+        "se": 0.025412369434671043,
+        "p": 2.754174336666591e-05,
+        "n": 90,
+        "ci95": [
+         -0.1631092623040542,
+         -0.062073025382523184
+        ]
+       }
+      },
+      "median_regression": {
+       "beta": -0.08172419906711131,
+       "p": 0.06245905896955523,
+       "n": 95
+      },
+      "winsorised_z_2.5": {
+       "beta": -0.14200172044881815,
+       "se": 0.06251482915783921,
+       "p": 0.025474812791644624,
+       "n": 95,
+       "ci95": [
+        -0.2661797489003328,
+        -0.017823691997303465
+       ]
+      },
+      "inflation_regime": {
+       "definition": "mean of previous 12 CPI MoM prints > 0.25% (ex ante)",
+       "events_in_regime": 20,
+       "regime_dates": [
+        "2017-04-17",
+        "2022-12-13"
+       ],
+       "beta_normal": -0.0731707882379261,
+       "interaction": -0.2619439540613527,
+       "interaction_p": 0.0929442736652553,
+       "beta_in_regime_only": {
+        "beta": -0.4543226852472464,
+        "se": 0.17768631914856045,
+        "p": 0.0204185850567819,
+        "n": 20,
+        "ci95": [
+         -0.8292080493547414,
+         -0.07943732113975138
+        ]
+       },
+       "beta_outside_regime_only": {
+        "beta": -0.07307951701409512,
+        "se": 0.03128767811465648,
+        "p": 0.022334705041825925,
+        "n": 75,
+        "ci95": [
+         -0.13546537528610314,
+         -0.010693658742087116
+        ]
+       }
+      },
+      "windows": {
+       "(0, 0)": {
+        "beta": -0.12175485794592428,
+        "se": 0.048279702675279174,
+        "p": 0.013412211264035873,
+        "n": 95,
+        "ci95": [
+         -0.21765655636222225,
+         -0.0258531595296263
+        ]
+       },
+       "(0, 1)": {
+        "beta": -0.14086210018792175,
+        "se": 0.0551976757809674,
+        "p": 0.012379171614259344,
+        "n": 95,
+        "ci95": [
+         -0.25050550233624125,
+         -0.03121869803960227
+        ]
+       },
+       "(-1, 0)": {
+        "beta": -0.15981867935580263,
+        "se": 0.05480290331486949,
+        "p": 0.004460813490166835,
+        "n": 95,
+        "ci95": [
+         -0.2686779144962717,
+         -0.050959444215333535
+        ]
+       },
+       "(0, 5)": {
+        "beta": -0.023151346654341143,
+        "se": 0.0782632006752731,
+        "p": 0.7680461387591591,
+        "n": 95,
+        "ci95": [
+         -0.17861158050738338,
+         0.13230888719870107
+        ]
+       },
+       "(0, 21)": {
+        "beta": 0.14152002831999855,
+        "se": 0.14716022779422067,
+        "p": 0.3387904998611665,
+        "n": 94,
+        "ci95": [
+         -0.15083944964294665,
+         0.43387950628294375
+        ]
+       }
+      },
+      "pre_trend_control": {
+       "beta": -0.11382720957806935,
+       "se": 0.048131053751104054,
+       "p": 0.0201813011047455,
+       "n": 95,
+       "ci95": [
+        -0.2094479486826324,
+        -0.018206470473506334
+       ]
+      }
+     }
+    },
+    "timing_audit": {
+     "events": 93,
+     "events_dropped_missing_yield": 2,
+     "release_shifted_to_next_trading_day": 2,
+     "fomc_same_day": 6,
+     "fomc_within_1_trading_day": 14,
+     "same_day_other_releases": {
+      "industrial_production": 8,
+      "retail_sales": 11
+     },
+     "treatment_time": "08:30 ET (BLS schedule), before both closes",
+     "mediator_time": "H.15 10y CMT, based on indicative quotes around 15:30 ET",
+     "outcome_time": "IEF close 16:00 ET",
+     "implication": "mediator and outcome are near-simultaneous; the window cannot order them, so the 10y->IEF edge and the mediated share are a decomposition, not identified mediation"
+    },
+    "mediation_assumptions": [
+     "No unmeasured common cause of the surprise and the outcome on release day: the surprise is the unexpected part of a scheduled release (consensus taken before it), which is the identifying assumption of the event study; other same-day releases are controlled.",
+     "Sequential ignorability (no unmeasured cause of both the 10y change and the IEF return given the surprise) is NOT plausible: IEF is a claim on the same Treasury yields, so b is close to duration and a*b ~ total by construction.",
+     "Consequently the informative claim is the first edge (CPI surprise -> 10y yield); 'mediation' only checks that the price effect has the sign and size implied by the yield effect."
+    ]
+   }
+  },
   "pipeline_2019-07": {
    "executed": true,
-   "seconds": 3.9,
+   "seconds": 5.4,
    "result": {
     "decision_cutoff": "2019-07-31 20:00:00-04:00",
     "window": "development",
@@ -6025,7 +6602,7 @@
   },
   "pipeline_2020-08": {
    "executed": true,
-   "seconds": 4.3,
+   "seconds": 6.7,
    "result": {
     "decision_cutoff": "2020-08-31 20:00:00-04:00",
     "window": "development",
@@ -6076,7 +6653,7 @@
   },
   "pipeline_2021-05": {
    "executed": true,
-   "seconds": 4.6,
+   "seconds": 8.3,
    "result": {
     "decision_cutoff": "2021-05-28 20:00:00-04:00",
     "window": "development",
@@ -6127,7 +6704,7 @@
   },
   "reliability": {
    "executed": true,
-   "seconds": 0.6,
+   "seconds": 0.8,
    "result": {
     "gates": {
      "path": "native_backtest/config/ap3_reliability_gates_v1.json",
@@ -6265,54 +6842,116 @@
       "invalid_path_ids_dropped": 0,
       "no_mediator_share": 0.0,
       "sign_consistency": {
-       "checkable": 349,
-       "inconsistent": 318,
-       "inconsistent_share": 0.9111747851002865,
-       "rule": "a hypothesis predicting a yield (spread) move must predict the opposite IEF (LQD) move",
+       "rule": "v2 (configs/protocol_1_2_preregistration.json#sign_consistency_rule_v2)",
+       "pairs": {
+        "UST10Y_IEF": {
+         "inconsistent": 255,
+         "consistent": 15
+        },
+        "IG_SPREAD_LQD": {
+         "undetermined": 67,
+         "inconsistent": 12
+        }
+       },
+       "inconsistent_share_of_determinate": {
+        "UST10Y_IEF": 0.9444444444444444,
+        "IG_SPREAD_LQD": 1.0
+       },
+       "hypotheses_with_any_inconsistency": 255,
+       "hypotheses_checked": 331,
        "examples": [
         {
          "hypothesis": "2015-02-H2",
-         "mediator": {
-          "UST10Y": 1
-         },
-         "asset": {
-          "IEF": 1
+         "mediators": [
+          {
+           "series": "UST10Y",
+           "sign": 1
+          }
+         ],
+         "assets": {
+          "SPY": -1,
+          "IEF": 1,
+          "LQD": 0
          }
         },
         {
          "hypothesis": "2015-02-H5",
-         "mediator": {
-          "UST10Y": 1
-         },
-         "asset": {
-          "IEF": 1
-         }
-        },
-        {
-         "hypothesis": "2015-03-H4",
-         "mediator": {
-          "IG_SPREAD": 1
-         },
-         "asset": {
-          "LQD": 1
-         }
-        },
-        {
-         "hypothesis": "2015-03-H6",
-         "mediator": {
-          "IG_SPREAD": 1
-         },
-         "asset": {
-          "LQD": 1
+         "mediators": [
+          {
+           "series": "UST10Y",
+           "sign": 1
+          }
+         ],
+         "assets": {
+          "SPY": -1,
+          "IEF": 1,
+          "LQD": 0
          }
         },
         {
          "hypothesis": "2015-04-H1",
-         "mediator": {
-          "UST10Y": -1
-         },
-         "asset": {
-          "IEF": -1
+         "mediators": [
+          {
+           "series": "SLOPE_10Y3M",
+           "sign": -1
+          },
+          {
+           "series": "UST10Y",
+           "sign": -1
+          },
+          {
+           "series": "UST2Y",
+           "sign": -1
+          }
+         ],
+         "assets": {
+          "SPY": 1,
+          "IEF": -1,
+          "LQD": -1
+         }
+        },
+        {
+         "hypothesis": "2015-04-H2",
+         "mediators": [
+          {
+           "series": "SLOPE_10Y3M",
+           "sign": -1
+          },
+          {
+           "series": "UST10Y",
+           "sign": -1
+          },
+          {
+           "series": "UST2Y",
+           "sign": -1
+          }
+         ],
+         "assets": {
+          "SPY": 1,
+          "IEF": -1,
+          "LQD": -1
+         }
+        },
+        {
+         "hypothesis": "2015-04-H3",
+         "mediators": [
+          {
+           "series": "SLOPE_10Y3M",
+           "sign": -1
+          },
+          {
+           "series": "UST10Y",
+           "sign": -1
+          },
+          {
+           "series": "UST2Y",
+           "sign": -1
+          }
+         ],
+         "assets": {
+          "SPY": 1,
+          "IEF": -1,
+          "LQD": -1
          }
         }
        ]
@@ -6326,16 +6965,21 @@
       },
       "abstention_share": 0.4989106753812636
      },
+     "phase1_checks_rule_v1_superseded": "v1 flagged every same-sign spread/LQD pair; v2 treats them as undetermined unless the 10y yield moves with the spread",
      "verdict": "FAIL",
      "classification_of_failures": {
       "software_defects": "fixed in protocol 1.1 (ProtoFin AP3_QWEN3_RUN1_DIAGNOSIS_2026-10-29.md); the oracle regression passes 30/30",
       "model_reasoning": "G3b accuracy and opposite-direction errors; directional fixtures mostly labelled Insufficient or wrong",
       "assessor_schema": "G3a schema-valid call rate 0.977 < 0.98, attributed to the vendored causal-rag-mvp assessor calls",
-      "hypothesis_sign_inconsistency": "Phase 1 check: see phase1_checks.sign_consistency"
+      "hypothesis_sign_inconsistency": "model reasoning (or prompt ambiguity), not a pipeline bug: the parsed JSON matches the model's own reply; see phase1_checks.sign_consistency"
      }
     },
     "engineering_mock_pipeline_check": {
      "provider": "engineering_mock",
+     "protocol": {
+      "protocol": "1.1",
+      "overlay": null
+     },
      "is_mock": true,
      "calls": 0,
      "checks": {

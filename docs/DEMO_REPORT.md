@@ -1,6 +1,6 @@
 # Phase 1 development demonstration
 
-Generated 2026-11-04T15:38:23 UTC by `causal-rag demo` (agent provider: `engineering_mock`). Development and training data only; the protected window 2023-01..2026-08 was never opened.
+Generated 2026-11-04T16:12:45 UTC by `causal-rag demo` (agent provider: `engineering_mock`). Development and training data only; the protected window 2023-01..2026-08 was never opened.
 
 > Agent outputs below come from the deterministic **engineering mock** and are wiring checks, **not findings**. Empirical classifications are computed from real historical data. None of them establishes causation.
 
@@ -8,19 +8,20 @@ Generated 2026-11-04T15:38:23 UTC by `causal-rag demo` (agent provider: `enginee
 
 | Component | Executed | Seconds |
 |---|---|---|
-| upstream_pins | yes | 0.0 |
+| upstream_pins | yes | 0.1 |
 | pinned_inputs_hash_check | yes | 0.2 |
-| bloomberg_events | yes | 0.1 |
-| kg_mechanism_confirmation | yes | 7.6 |
+| bloomberg_events | yes | 0.0 |
+| kg_mechanism_confirmation | yes | 9.9 |
 | document_ingestion | yes | 0.0 |
-| document_retrieval_examples | yes | 1.3 |
-| empirical_validation_training_end | yes | 2.6 |
-| empirical_validation_development_end | yes | 1.0 |
-| walkforward_development | yes | 0.3 |
-| pipeline_2019-07 | yes | 3.9 |
-| pipeline_2020-08 | yes | 4.3 |
-| pipeline_2021-05 | yes | 4.6 |
-| reliability | yes | 0.6 |
+| document_retrieval_examples | yes | 1.2 |
+| empirical_validation_training_end | yes | 2.8 |
+| empirical_validation_development_end | yes | 1.1 |
+| walkforward_development | yes | 0.4 |
+| sensitivity_M1_development_end | yes | 0.2 |
+| pipeline_2019-07 | yes | 5.4 |
+| pipeline_2020-08 | yes | 6.7 |
+| pipeline_2021-05 | yes | 8.3 |
+| reliability | yes | 0.8 |
 
 ## Provenance and data checks
 
@@ -106,6 +107,55 @@ M1 mediation: indirect a·b = -0.118 (95% bootstrap CI -0.218 to -0.0431), direc
 | M2.E2 | 47 | 100% | 100% | -0.0361 | -0.0575 | 1959 |
 | M3.E1 | 47 | 100% | 66% | 0.101 | 0.0804 | 380 |
 
+## M1 sensitivity audit at 2022-12 (exploratory; registered classifications unchanged)
+
+| Outcome | Specification | β | p | n |
+|---|---|---|---|---|
+| UST10Y | primary | 1.5 | 0.0197 | 93 |
+| UST10Y | 2015-02..2019-02 | 0.687 | 0.187 | 49 |
+| UST10Y | 2019-03..2020-12 | 0.406 | 0.682 | 20 |
+| UST10Y | 2021-01..2022-12 | 3.24 | 0.0556 | 24 |
+| UST10Y | excluding 2021-2022 | 0.579 | 0.208 | 69 |
+| UST10Y | excluding 2020-03..06 | 1.46 | 0.029 | 89 |
+| UST10Y | without 5 most influential events | 1.35 | 0.000104 | 88 |
+| UST10Y | winsorised z ±2.5 | 1.75 | 0.0352 | 93 |
+| UST10Y | previous-day change controlled | 1.56 | 0.0168 | 90 |
+| UST10Y | window (0, 0) | 1.5 | 0.0197 | 93 |
+| UST10Y | window (0, 1) | 1.44 | 0.0123 | 91 |
+| UST10Y | window (-1, 0) | 2.02 | 0.00307 | 92 |
+| UST10Y | window (0, 5) | 0.301 | 0.773 | 93 |
+| UST10Y | window (0, 21) | -1.45 | 0.461 | 89 |
+| UST10Y | high-inflation regime only (20 events) | 5.76 | 0.0194 | 20 |
+| UST10Y | outside regime | 0.813 | 0.0462 | 73 |
+| UST10Y | median regression | 1.23 | 0.0309 | 93 |
+| UST10Y | z × regime interaction | 3.38 | 0.0925 | |
+| IEF | primary | -0.122 | 0.0134 | 95 |
+| IEF | 2015-02..2019-02 | -0.0402 | 0.299 | 49 |
+| IEF | 2019-03..2020-12 | -0.0664 | 0.362 | 22 |
+| IEF | 2021-01..2022-12 | -0.259 | 0.0497 | 24 |
+| IEF | excluding 2021-2022 | -0.051 | 0.159 | 71 |
+| IEF | excluding 2020-03..06 | -0.113 | 0.0249 | 91 |
+| IEF | without 5 most influential events | -0.113 | 2.75e-05 | 90 |
+| IEF | winsorised z ±2.5 | -0.142 | 0.0255 | 95 |
+| IEF | previous-day change controlled | -0.114 | 0.0202 | 95 |
+| IEF | window (0, 0) | -0.122 | 0.0134 | 95 |
+| IEF | window (0, 1) | -0.141 | 0.0124 | 95 |
+| IEF | window (-1, 0) | -0.16 | 0.00446 | 95 |
+| IEF | window (0, 5) | -0.0232 | 0.768 | 95 |
+| IEF | window (0, 21) | 0.142 | 0.339 | 94 |
+| IEF | high-inflation regime only (20 events) | -0.454 | 0.0204 | 20 |
+| IEF | outside regime | -0.0731 | 0.0223 | 75 |
+| IEF | median regression | -0.0817 | 0.0625 | 95 |
+| IEF | z × regime interaction | -0.262 | 0.0929 | |
+
+Timing audit: 93 events; 6 on FOMC days, 14 within one trading day; same-day releases {'industrial_production': 8, 'retail_sales': 11}; 2 releases shifted to the next trading day; 2 dropped for a missing yield. mediator and outcome are near-simultaneous; the window cannot order them, so the 10y->IEF edge and the mediated share are a decomposition, not identified mediation.
+
+Mediation assumptions:
+
+- No unmeasured common cause of the surprise and the outcome on release day: the surprise is the unexpected part of a scheduled release (consensus taken before it), which is the identifying assumption of the event study; other same-day releases are controlled.
+- Sequential ignorability (no unmeasured cause of both the 10y change and the IEF return given the surprise) is NOT plausible: IEF is a claim on the same Treasury yields, so b is close to duration and a*b ~ total by construction.
+- Consequently the informative claim is the first edge (CPI surprise -> 10y yield); 'mediation' only checks that the price effect has the sign and size implied by the yield effect.
+
 ## End-to-end pipeline months (engineering mock agents)
 
 - **2019-07** `2019-07-H1` CORE_CPI, assets {'IEF': -1, 'LQD': 0, 'SPY': -1}: KG paths cited 1; Testing Agent MOCK OUTPUT - not a finding (Insufficient); documents: missing_family; empirical: M1 path Insufficient (M1.E1:Insufficient, M1.E2:Supported, M1.T:Insufficient); decision: ABSTAIN (empirical evidence insufficient under the registered criteria).
@@ -130,6 +180,6 @@ Real model (qwen3:4b (Ollama, Q4_K_M, 4.02B parameters), protocol 1.1, fingerpri
 
 G3b re-score matches the recorded result: True. By category: {'conflict': '3/3', 'contradicted': '1/9', 'injection': '3/3', 'one_node': '2/2', 'supported': '4/9', 'theory_only': '3/3', 'unrelated': '1/1'}.
 
-Added Phase 1 checks on the 459 real-model hypotheses (95 months): sign-inconsistent 318/349 (91%; rule: a hypothesis predicting a yield (spread) move must predict the opposite IEF (LQD) move); literature-unsupported share 0; invalid path ids 0; repeated tool-call share 33%; Insufficient (abstention) share 50%.
+Added Phase 1 checks on the 459 real-model hypotheses (95 months), sign rule v2 (configs/protocol_1_2_preregistration.json#sign_consistency_rule_v2): 255/331 checked hypotheses inconsistent; pairs {'UST10Y_IEF': {'inconsistent': 255, 'consistent': 15}, 'IG_SPREAD_LQD': {'undetermined': 67, 'inconsistent': 12}}; literature-unsupported share 0; invalid path ids 0; repeated tool-call share 33%; Insufficient (abstention) share 50%.
 
 Engineering-mock G3b pipeline check: pass=False — software wiring check through ProtoFin's unchanged G3b pipeline; NOT a reliability result.

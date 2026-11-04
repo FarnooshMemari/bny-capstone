@@ -73,6 +73,28 @@ def main() -> int:
     L += ["", "## Walk-forward stability over development cutoffs (2019-02 … 2022-12)", "", "| Test | Cutoffs | Sign matches | Holm p < 0.05 | β first | β last | n last |", "|---|---|---|---|---|---|---|"]
     for k, v in C["walkforward_development"]["result"].items():
         L.append(f"| {k} | {v['cutoffs']} | {v['sign_match_share']:.0%} | {v['holm_p_lt_0.05_share']:.0%} | {f(v['beta_first'])} | {f(v['beta_last'])} | {v['n_last']} |")
+    sens = C.get("sensitivity_M1_development_end", {}).get("result")
+    if sens:
+        L += ["", "## M1 sensitivity audit at 2022-12 (exploratory; registered classifications unchanged)", "",
+              "| Outcome | Specification | β | p | n |", "|---|---|---|---|---|"]
+        for y, o in sens["outcomes"].items():
+            rows = [("primary", o["primary"])] + [(k, v) for k, v in o["subperiods"].items()] + \
+                   [("without 5 most influential events", o["influence"]["without_top5"]), ("winsorised z ±2.5", o["winsorised_z_2.5"]),
+                    ("previous-day change controlled", o["pre_trend_control"])] + [(f"window {k}", v) for k, v in o["windows"].items()]
+            g = o.get("inflation_regime")
+            if g:
+                rows += [(f"high-inflation regime only ({g['events_in_regime']} events)", g["beta_in_regime_only"]),
+                         ("outside regime", g["beta_outside_regime_only"])]
+            for name, v in rows:
+                L.append(f"| {y} | {name} | {f(v['beta']) if v else '—'} | {f(v['p']) if v else '—'} | {v['n'] if v else '—'} |")
+            L.append(f"| {y} | median regression | {f(o['median_regression']['beta'])} | {f(o['median_regression']['p'])} | {o['median_regression']['n']} |")
+            if g:
+                L.append(f"| {y} | z × regime interaction | {f(g['interaction'])} | {f(g['interaction_p'])} | |")
+        ta = sens["timing_audit"]
+        L += ["", f"Timing audit: {ta['events']} events; {ta['fomc_same_day']} on FOMC days, {ta['fomc_within_1_trading_day']} within one trading day; "
+                  f"same-day releases {ta['same_day_other_releases']}; {ta['release_shifted_to_next_trading_day']} releases shifted to the next trading day; "
+                  f"{ta['events_dropped_missing_yield']} dropped for a missing yield. {ta['implication']}.", "",
+              "Mediation assumptions:", ""] + [f"- {x}" for x in sens["mediation_assumptions"]]
     L += ["", "## End-to-end pipeline months (engineering mock agents)", ""]
     for m in r["demo_months"]:
         p = C[f"pipeline_{m}"]["result"]
@@ -92,8 +114,9 @@ def main() -> int:
     pq = rm["phase1_checks"]
     sc = pq["sign_consistency"]
     L += ["", f"G3b re-score matches the recorded result: {rm['G3b_rescored']['matches_recorded']}. By category: {rm['G3b_rescored']['by_category']}.", "",
-          f"Added Phase 1 checks on the {pq['hypotheses']} real-model hypotheses ({pq['months']} months): sign-inconsistent {sc['inconsistent']}/{sc['checkable']} "
-          f"({sc['inconsistent_share']:.0%}; rule: {sc['rule']}); literature-unsupported share {f(pq['literature_unsupported_share'])}; invalid path ids {pq['invalid_path_ids_dropped']}; "
+          f"Added Phase 1 checks on the {pq['hypotheses']} real-model hypotheses ({pq['months']} months), sign rule {sc['rule']}: "
+          f"{sc['hypotheses_with_any_inconsistency']}/{sc['hypotheses_checked']} checked hypotheses inconsistent; pairs {sc['pairs']}; "
+          f"literature-unsupported share {f(pq['literature_unsupported_share'])}; invalid path ids {pq['invalid_path_ids_dropped']}; "
           f"repeated tool-call share {pq['repeated_tool_call_share']:.0%}; Insufficient (abstention) share {pq['abstention_share']:.0%}.", "",
           f"Engineering-mock G3b pipeline check: pass={rel['engineering_mock_pipeline_check']['pass']} — {rel['engineering_mock_pipeline_check']['meaning']}."]
     (ROOT / "docs/DEMO_REPORT.md").write_text("\n".join(L) + "\n")

@@ -12,6 +12,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from causal_rag import audit
 from causal_rag.config import NY
 from causal_rag.data.pit import to_cutoff
 from causal_rag.validation import stats as st
@@ -73,7 +74,35 @@ class Validator:
             out["mechanisms"][m] = {"label": mech["label"], "trigger": mech["trigger"], "asset": mech["asset"],
                                     "treatment_definition": mech["treatment"]["definition"], "tests": tests,
                                     **(self._path(m, mech, tests, cutoff) if inference else {})}
+        self._log(out, cutoff, expected_signs, inference)
         return out
+
+    def _log(self, out: dict, cutoff, expected_signs: dict, inference: bool) -> None:
+        """Read-only trace of every estimate (validation.jsonl); a no-op without an active run."""
+        if audit.current() is None:
+            return
+        c = to_cutoff(cutoff)
+        for m, M in out["mechanisms"].items():
+            for k, t in M["tests"].items():
+                full = self.samples[(m, k)].get("primary")
+                n_total = 0 if full is None else int(len(full))
+                n_cut = 0 if full is None or not len(full) else int((full["complete_at"] <= c).sum())
+                f = t.get("primary") or {}
+                audit.log("validation", "edge_test", "estimate", "ok" if t.get("testable") else "untestable", cutoff=out["cutoff"], mechanism_id=m, test_id=k,
+                          expected_sign=t["expected_sign"], sign_override=k in expected_signs, inference=inference,
+                          pit={"rows_built": n_total, "rows_complete_by_cutoff": n_cut, "rows_excluded_after_cutoff": n_total - n_cut,
+                               "dropped_missing": t.get("dropped_missing")},
+                          beta=f.get("beta"), se_hac=f.get("se"), t=f.get("t"), p=f.get("p"), ci95=f.get("ci95"), ci90=f.get("ci90"), n=f.get("n"),
+                          hac_lags=f.get("hac_lags"), controls=f.get("controls"), p_holm=t.get("p_holm"), permutation_p=t.get("permutation_p"),
+                          placebos=t.get("placebos"), robustness=t.get("robustness"), robustness_sign_share=t.get("robustness_sign_share"),
+                          walkforward={"n_cutoffs": len(t.get("walkforward") or []), "sign_share": t.get("walkforward_sign_share"),
+                                       "significant_share": (sum(w["p"] < 0.05 for w in t["walkforward"]) / len(t["walkforward"])) if t.get("walkforward") else None},
+                          classification=t.get("classification"), reasons=t.get("reasons") or ([t["reason"]] if t.get("reason") else []), criteria=t.get("criteria"))
+            if inference:
+                d = M.get("path_diagnostics", {})
+                audit.log("validation", "path_test", "classification", cutoff=out["cutoff"], mechanism_id=m, path_classification=M["path_classification"],
+                          path_reasons=M["path_reasons"], mediation=d.get("mediation"), competing={k2: v for k2, v in d.items() if k2.startswith("competing")},
+                          temporal_order=d.get("temporal_order"), multiple_testing=out["multiple_testing"])
 
     def _path(self, m: str, mech: dict, tests: dict, cutoff) -> dict:
         edges = [tests[e["id"]] for e in mech["edges"]]

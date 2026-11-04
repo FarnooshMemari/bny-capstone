@@ -31,14 +31,15 @@ def _replay():
     return importlib.import_module("native_backtest.scripts.ap3_dev_replay")
 
 
-def out_dir(variant: str, provider: str) -> Path:
-    return OUTPUTS / "runs" / "agents" / f"{variant}__{provider}"
+def out_dir(variant: str, provider: str, protocol: str = "1.1") -> Path:
+    suffix = "" if protocol == "1.1" else f"__p{protocol}"
+    return OUTPUTS / "runs" / "agents" / f"{variant}__{provider}{suffix}"
 
 
 @contextlib.contextmanager
-def _redirected(replay):
+def _redirected(replay, protocol: str = "1.1"):
     original = replay.out_dir
-    replay.out_dir = out_dir
+    replay.out_dir = lambda v, p: out_dir(v, p, protocol)
     try:
         yield
     finally:
@@ -46,7 +47,7 @@ def _redirected(replay):
 
 
 def run_months(months: List[str], variant: str | None = None, provider: str | None = None, workers: int = 1,
-               allow_incomplete_corpus: bool = False) -> Dict[str, dict]:
+               allow_incomplete_corpus: bool = False, protocol: str | None = None) -> Dict[str, dict]:
     cfg = agent_config()
     variant = variant or cfg["variant"]
     provider = provider or cfg["provider"]
@@ -55,11 +56,14 @@ def run_months(months: List[str], variant: str | None = None, provider: str | No
             raise SealedWindowError(f"agent month {m} is in the protected test window")
     if variant not in cfg["allowed_variants"]:
         raise ValueError(f"variant {variant} not in {cfg['allowed_variants']}")
+    from causal_rag.agents.protocol_v12 import applied
+    protocol = protocol or cfg.get("protocol", "1.1")
     replay = _replay()
-    with _redirected(replay):
+    with applied(protocol) as proto, _redirected(replay, protocol):
         recs = replay.run_agents(variant, provider, months, workers, allow_incomplete_corpus)
     for r in recs.values():
         r["is_mock"] = provider in MOCK_PROVIDERS or bool(r.get("engineering_mock"))
+        r["agent_protocol"] = proto
     return recs
 
 

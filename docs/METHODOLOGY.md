@@ -80,3 +80,32 @@ Mediator and outcome are both measured at the close, so the mediation is a decom
 | Testing Agent (real model) disagrees with the empirical classification | Abstain, confidence Low |
 | Otherwise | Report, confidence at most Medium. Phase 1 never says High, because causal identification is absent |
 | Mock agent output | Excluded from the decision and labelled |
+
+## Hypothesis sign consistency (rule v2) and agent protocol 1.2
+
+The rule is defined in `configs/protocol_1_2_preregistration.json#sign_consistency_rule_v2` and implemented in `agents/reliability.py::sign_consistency`.
+
+| Pair | Verdict |
+|---|---|
+| UST10Y and IEF | **Inconsistent** if both have the same nonzero sign. Over a 1M horizon IEF's carry (about 0.15–0.25%) offsets only a 2–3 bp yield rise at duration ≈ 7.5, against a typical ±25 bp monthly move |
+| IG_SPREAD and LQD | **Determinate only** when UST10Y is predicted with the same sign as the spread: then LQD must have the opposite sign. Otherwise **undetermined**, never flagged, because a Treasury rally can outweigh wider spreads |
+| UST2Y or slope vs IEF | Not checked: a curve twist leaves IEF's sign undetermined |
+
+Rule v1 (first report) flagged every same-sign spread/LQD pair. That overstated the problem: 318/349 under v1 becomes 255/331 hypotheses under v2.
+
+Protocol 1.2 is registered before any 1.2 output. It inserts one rule into the Hypothesis Agent prompt: asset directions are prices, mediator signs are levels, and bond prices move opposite to yields. It is applied as a runtime overlay with its own fingerprint (`agents/protocol_v12.py`), so ProtoFin's files are untouched and 1.1 records or cached replies are never reused.
+
+Gates, fixtures, limits, seeds, model, schemas, assessor and rubric are unchanged. Protocol 1.1 remains the default.
+
+## Sensitivity audit (exploratory)
+
+`causal-rag sensitivity --month 2022-12` (`validation/sensitivity.py`) uses the same point-in-time samples as the registered tests. It never changes a classification. It reports:
+
+- **Subperiods:** training, 2019–20, 2021–22, excluding 2021–22, and excluding the 2020-03..06 stress months.
+- **Leave-one-year-out** estimates.
+- **Outlier checks:** the estimate without the 5 largest-|DFBETA| events, a median regression, and winsorised surprises.
+- **An ex-ante inflation regime:** the previous 12 CPI MoM prints average > 0.25%/month, fixed before estimation. Reported with its z × regime interaction.
+- **Windows** [0,0], [0,1], [−1,0], [0,5], [0,21].
+- **A pre-trend control:** the previous day's yield change.
+- **A timing audit:** FOMC proximity, same-day releases, shifted events, missing yields, and measurement times.
+- **The mediation assumptions,** stated explicitly.

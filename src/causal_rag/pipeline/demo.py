@@ -15,6 +15,7 @@ from typing import Callable, Dict, List
 
 import pandas as pd
 
+from causal_rag import audit
 from causal_rag.adapters import causetrace, protofin as pf_adapter
 from causal_rag.config import OUTPUTS, protocol
 from causal_rag.data import bloomberg
@@ -43,9 +44,12 @@ def _step(report: Dict, name: str, fn: Callable):
     try:
         out = fn()
         report["components"][name] = {"executed": True, "seconds": round(time.time() - t0, 1), "result": out}
+        audit.log("pipeline", "demo", name, duration_s=round(time.time() - t0, 3))
         return out
     except Exception as e:  # recorded, never hidden
         report["components"][name] = {"executed": False, "error": f"{type(e).__name__}: {e}", "trace": traceback.format_exc()[-1500:]}
+        audit.error("demo", name, e, duration_s=round(time.time() - t0, 3))
+        audit.log("pipeline", "demo", name, "error", duration_s=round(time.time() - t0, 3), error=f"{type(e).__name__}: {e}")
         return None
 
 
@@ -83,6 +87,10 @@ def run(provider: str = "engineering_mock", months: List[str] | None = None) -> 
             (OUTPUTS / "validation").mkdir(parents=True, exist_ok=True)
             (OUTPUTS / "validation" / f"validation_{month}.json").write_text(json.dumps(res, indent=1, default=str))
     wf = _step(report, "walkforward_development", lambda: _wf_summary())
+    from causal_rag.validation.sensitivity import audit_mechanism
+    sens = _step(report, "sensitivity_M1_development_end", lambda: audit_mechanism(cx.event_data(), mechs["M1"], cx.cutoff(protocol()["windows"]["development"]["end"])))
+    if sens:
+        (OUTPUTS / "validation" / "sensitivity_M1_2022-12.json").write_text(json.dumps(sens, indent=1, default=str))
     months = months or _demo_months()
     report["demo_months"] = months
     for m in months:

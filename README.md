@@ -38,6 +38,9 @@ uv run causal-rag corpus build
 uv run causal-rag validate --month 2022-12  # empirical edge/path validation at one cutoff
 uv run causal-rag run --months 2019-07,2021-05            # Phase 1 pipeline (engineering mock agents by default)
 uv run causal-rag reliability               # pre-registered gates: real-model re-score + pipeline check
+uv run causal-rag reliability --rerun ollama --protocols 1.2   # fresh real-model G3a/G3b (needs `ollama pull qwen3:4b`, digest-checked)
+uv run causal-rag sensitivity --month 2022-12                  # exploratory regime/timing audit (classifications unchanged)
+uv run causal-rag corpus fetch --bls-contact <team-contact>    # BLS retry with the contact BLS's robot policy asks for
 uv run causal-rag demo && uv run python scripts/make_demo_report.py
 uv run pytest -q                            # unit tests always; integration tests once bootstrap/import have run
 ```
@@ -69,7 +72,8 @@ outputs/       committed summaries (validation, reliability, demo); outputs/runs
 |---|---|
 | Empirical validation (A) | Implemented and tested: HAC event studies, placebos, permutation, robustness, walk-forward, Holm, mediation, competing explanations |
 | Documents (B) | Fed + Census built and cutoff-filtered. **BLS blocked (HTTP 403)**: Reduced-Evidence configuration |
-| Agent reliability (C) | **No passing real-model evaluation.** Latest real run fails G3a and G3b. 91% of its checkable hypotheses are sign-inconsistent |
+| Agent reliability (C) | **No passing real-model evaluation.** The protocol-1.1 qwen3:4b run fails G3a and G3b. 255/331 checked hypotheses are sign-inconsistent (rule v2). Protocol 1.2 (price/yield prompt rule) is preregistered; real-model rerun with free local inference: see docs/LIMITATIONS.md |
+| Logging (audit trail) | Structured JSONL per run in `outputs/logs/<run_id>/` (local, git-ignored), redacted; see [docs/LOGGING.md](docs/LOGGING.md) |
 | Reproducibility (D) | Pins, SHA-256 checks, panel reproduction, ALFRED date check. Fed funds futures gap documented, not substituted |
 
 Upstreams: ProtoFin [`androidilicious/protofin@5d845e2`](https://github.com/androidilicious/protofin/tree/5d845e2cabf33b58c185a580c287de28507f45eb) and CauseTrace [`claireoh-duke/CauseTrace@82abe0a`](https://github.com/claireoh-duke/CauseTrace/tree/82abe0ac1f816cff4b5c51a9c23fb5bd3dfab267), read-only.

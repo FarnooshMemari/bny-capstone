@@ -14,6 +14,7 @@ from typing import Dict, List
 
 import pandas as pd
 
+from causal_rag import audit
 from causal_rag.adapters.protofin import checkout_dir, protofin
 from causal_rag.config import assert_not_sealed
 from causal_rag.data.pit import LeakageError, to_cutoff
@@ -92,6 +93,11 @@ def eligible_chunks(cutoff) -> List[dict]:
     late = [ch["chunk_id"] for ch in out if pd.Timestamp(ch["available_at_et"]) >= c]
     if late:
         raise LeakageError(f"{len(late)} chunk(s) not public before {c}: {late[:3]}")
+    allc = load_chunks()
+    audit.log("pipeline", "documents", "pit_filter", cutoff=str(c), chunks_total=len(allc), eligible=len(out),
+              excluded_not_yet_public=sum(1 for ch in allc if ch.get("role") != "canary") - len(out),
+              canaries_excluded=sum(1 for ch in allc if ch.get("role") == "canary"),
+              latest_eligible_available_at=max((ch["available_at_et"] for ch in out), default=None))
     return out
 
 
@@ -128,3 +134,38 @@ def retrieve(trigger: str, mechanism_text: str, cutoff, k: int = 4, rival_text: 
     return {**base, "supporting": [citation(c) for c in sup], "contradicting": [citation(c) for c in con],
             "coverage": "partial" if missing else "complete",
             "evidence_status": "retrieved candidates only: relevance and direction are judged by the Testing Agent's validated assessor"}
+
+
+BLS_FAMILIES = ("bls_employment_situation", "bls_cpi", "bls_ppi")
+
+
+def fetch_bls(contact: str) -> int:
+    """Re-try the official BLS archives with a User-Agent that names a contact, as BLS's robot policy requires.
+
+    Uses ProtoFin's fetcher unchanged (same URLs, 2 s spacing, one attempt, every response logged with SHA-256);
+    the only change is the contact appended to the configured User-Agent. No other header is altered and nothing
+    is retried beyond ProtoFin's own rule. The contact is never written to the audit log.
+    """
+    import importlib
+    import sys
+
+    if "@" not in contact and not contact.startswith("http"):
+        raise ValueError("contact must be an e-mail address or URL that BLS can use to reach the operator")
+    pf = protofin()
+    fetch = importlib.import_module("native_backtest.scripts.ap3_corpus_fetch")
+    original = pf.corpus.load_sources
+
+    def with_contact():
+        src = dict(original())
+        src["user_agent"] = f"{src['user_agent']}; contact: {contact}"
+        return src
+
+    fetch.corpus.load_sources = with_contact
+    audit.log("pipeline", "documents", "bls_fetch_attempt", families=list(BLS_FAMILIES), contact_supplied=True,
+              note="ProtoFin fetcher; User-Agent = configured UA + operator contact (contact redacted)")
+    try:
+        argv, sys.argv = sys.argv, ["ap3_corpus_fetch", "--families", ",".join(BLS_FAMILIES)]
+        return fetch.main()
+    finally:
+        sys.argv = argv
+        fetch.corpus.load_sources = original

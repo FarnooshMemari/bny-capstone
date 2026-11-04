@@ -11,6 +11,29 @@
   - Its first edge is Holm-significant at only 30% of the development cutoffs.
   - The development-subperiod estimate (2.07 bp/SD) is three times the training one, consistent with the 2021–22 inflation regime.
   - Treat it as regime-dependent until Phase 2 out-of-sample work.
+  - **Sensitivity audit at 2022-12** (exploratory, `outputs/validation/sensitivity_M1_2022-12.json`):
+
+    | Check | β (bp/SD) | p |
+    |---|---|---|
+    | Excluding 2021–22 | 0.58 | 0.21 (not significant) |
+    | 2021–22 only | 3.24 | 0.056 |
+    | Dropping 2022 alone (leave-one-year-out) | 0.83 | 0.03 |
+    | Ex-ante high-inflation regime (20 events) | 5.76 | 0.02 |
+    | Outside that regime | 0.81 | 0.046 |
+    | Without the 5 most influential events | 1.35 | < 0.001 |
+    | Median regression | 1.23 | 0.03 |
+    | Previous-day yield change controlled | 1.56 | 0.017 |
+
+    - The z × regime interaction is 3.38 (p = 0.09).
+    - The edge holds on outliers and the pre-trend control, but its size and significance come mostly from 2021–22.
+  - **The 1M horizon is not supported:** windows [0, 5] and [0, 21] are not significant, and the [0, 21] IEF sign reverses. The effect is a release-day effect.
+  - **Timing:**
+    - 6 of 93 CPI releases fall on FOMC statement days, and 14 within one trading day. The registered FOMC-exclusion robustness keeps the sign.
+    - Retail sales (11) and industrial production (8) are sometimes released the same day and are controlled.
+    - The H.15 10y yield (indicative quotes around 15:30 ET) and the IEF close (16:00) are near-simultaneous.
+  - **Mediation:**
+    - Sequential ignorability is not plausible: IEF is a claim on the same Treasury yields, so a·b ≈ total by construction.
+    - The informative claim is the first edge (CPI surprise → 10y yield).
 - **M1.E2 (yield → IEF) is close to a duration identity.** Its support says nothing about the macro trigger.
 - **M2.E2 (spread → LQD) fails its lead placebo.** Tomorrow's BAA10Y change explains today's LQD return (p = 0.002), which suggests timing or staleness in the Moody's-based proxy. It stays Insufficient.
 - **M3 (growth → SPY) is Insufficient.**
@@ -32,9 +55,17 @@
 ## Documents (gap B)
 
 - Fed (statements, minutes, G.17) and Census advance retail sales are built: 474 documents, 9,954 chunks, PIT audit passes.
-- **BLS is blocked.** The Employment Situation, CPI and PPI index pages returned HTTP 403 to ProtoFin's descriptive User-Agent from this network too.
+- **BLS is blocked.** The Employment Situation, CPI and PPI index pages returned HTTP 403 to ProtoFin's descriptive User-Agent, from the cloud (2026-10-29) and from this network (2026-11-04).
   - BLS policy asks robots to identify a contact.
-  - Unblocking it needs a team contact address in the User-Agent (team decision; not set here). Alternatives are a one-off browser capture with ProtoFin's `scripts/browser/ap3_corpus_capture.js`, or a FRASER mirror recorded as a source deviation.
+  - Legitimate routes investigated on 2026-11-04 (no access restriction was bypassed):
+
+    | Route | Status |
+    |---|---|
+    | BLS with a contact (BLS's own requirement) | Implemented: `causal-rag corpus fetch --bls-contact <team e-mail or URL>`. Same URLs, spacing and single attempt as ProtoFin's fetcher; only the contact is appended to the User-Agent, and it is redacted from logs. **Not run:** it needs a contact the team chooses |
+    | FRASER (St. Louis Fed archive of BLS releases) | API returns 401 without a key (free registration by a person); HTML pages sit behind bot protection and time out for scripted clients. Would need an API key and a recorded source deviation |
+    | Browser capture | ProtoFin's `scripts/browser/ap3_corpus_capture.js` plus `ap3_corpus_import --zips`, run by a person in a browser. Same hash and date checks |
+
+  - Whichever route is used, publication times come from the release line printed in each document and are cross-checked against ALFRED vintage dates (ProtoFin builder).
 - The run configuration is therefore **Reduced Evidence** for the agents and **partial documents** for retrieval.
   - CPI, PPI and NFP hypotheses report `coverage: missing_family`, never negative evidence.
 
