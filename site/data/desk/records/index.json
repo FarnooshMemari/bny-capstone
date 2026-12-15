@@ -167,5 +167,18 @@
   "degraded": false,
   "sequence": 13,
   "hash": "0c281b713888fe684f1b3f61db6cba95bcdeddece789b50f36af0c0b6e3de242"
+ },
+ {
+  "id": "20261215T160805Z",
+  "file": "20261215T160805Z.json",
+  "as_of": "2026-12-14",
+  "generated_at": "2026-12-15T16:08:05+00:00",
+  "flag": "REVIEW",
+  "forecast_bp": 21.8,
+  "baseline_bp": 19.1,
+  "horizon": "month",
+  "degraded": false,
+  "sequence": 14,
+  "hash": "36f92d08c43b18983d8a4a13d70d7b34c6d1a9ccad7c63552db019e17b3e463d"
  }
 ]
