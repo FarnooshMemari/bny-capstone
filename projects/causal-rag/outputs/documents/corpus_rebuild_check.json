@@ -1,0 +1,54 @@
+{
+ "compared_to": "ProtoFin committed native_backtest/out/ap3/corpus_manifest_v1.json @ 5d845e2 (fetched 2026-10-29)",
+ "refetched_utc": "2026-11-04",
+ "documents": {
+  "committed": 474,
+  "rebuilt": 474
+ },
+ "by_family": {
+  "census_advance_retail_sales": {
+   "raw_sha256_identical": 141,
+   "text_sha256_identical": 46,
+   "available_at_et_identical": 141,
+   "available_at_source_identical": 141,
+   "url_identical": 141,
+   "text_sha256_differs": 95
+  },
+  "fed_g17_industrial_production": {
+   "raw_sha256_differs": 140,
+   "text_sha256_identical": 140,
+   "available_at_et_identical": 140,
+   "available_at_source_identical": 140,
+   "url_identical": 140
+  },
+  "fomc_minutes": {
+   "raw_sha256_differs": 94,
+   "text_sha256_identical": 93,
+   "available_at_et_identical": 94,
+   "available_at_source_identical": 94,
+   "url_identical": 94,
+   "text_sha256_differs": 1
+  },
+  "fomc_statement": {
+   "raw_sha256_differs": 99,
+   "text_sha256_identical": 99,
+   "available_at_et_identical": 99,
+   "available_at_source_identical": 99,
+   "url_identical": 99
+  }
+ },
+ "rebuilt_summary": {
+  "n_documents": 474,
+  "n_chunks": 9954,
+  "chunks_sha256": "d43105233ef14d4e060e035dd852d62fc54d9bfeea0bb788177f8f851d157ca6",
+  "errors": [],
+  "point_in_time_audit_dev": {
+   "decisions": 95,
+   "eligible_chunk_checks": 330417,
+   "problems": [],
+   "pass": true
+  }
+ },
+ "pdf_extractor": "pypdf 6.10.1",
+ "interpretation": "available_at (the point-in-time field) and source URLs are identical for every document. Fed HTML bytes differ (page template) with identical extracted text except one FOMC minutes page; Census PDF bytes are identical and extracted text differs in 95 PDFs because of the PDF text-extraction library version. Chunk text used for retrieval is from this rebuild."
+}

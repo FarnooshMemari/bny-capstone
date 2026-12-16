@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.11"
+      - run: uv sync --frozen
+      # Unit, statistical, leakage and audit tests on synthetic data. Integration tests (marker `external`) need the
+      # pinned upstreams and restricted inputs, which CI does not have: they are SKIPPED here, never counted as passed.
+      - name: tests
+        run: uv run pytest -q -p no:warnings -rs --junitxml=pytest.xml | tee pytest.txt
+      - name: summary (passed vs skipped)
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          s = ET.parse("pytest.xml").getroot()
+          s = s if s.tag == "testsuite" else s.find("testsuite")
+          t, f, e, k = (int(s.get(x, 0)) for x in ("tests", "failures", "errors", "skipped"))
+          print("| passed | failed | errors | skipped (integration, needs external data) |\n|---|---|---|---|")
+          print(f"| {t - f - e - k} | {f} | {e} | {k} |")
+          print("\nSkipped tests are integration tests run locally after `causal-rag bootstrap`; they are not CI passes.")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-report
+          path: pytest.xml

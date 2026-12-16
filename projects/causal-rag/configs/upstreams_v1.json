@@ -1,0 +1,77 @@
+{
+  "_comment": "Version-pinned upstream sources. Nothing here is copied into this repository: `causal-rag bootstrap` checks ProtoFin out at the pinned commit into external/protofin (git-ignored), verifies the commit, verifies that ProtoFin's vendored CauseTrace equals the upstream CauseTrace commit blob-for-blob, and runs ProtoFin's own pinned-input fetcher. Changing a pin creates a new configuration version.",
+  "version": "1.0",
+  "created": "2026-11-04",
+  "protofin": {
+    "repo": "androidilicious/protofin",
+    "branch": "backtest",
+    "commit": "5d845e2cabf33b58c185a580c287de28507f45eb",
+    "checkout_dir": "external/protofin",
+    "reused_modules": [
+      "native_backtest/ap3/hypothesis_agent.py",
+      "native_backtest/ap3/testing_agent.py",
+      "native_backtest/ap3/tools.py",
+      "native_backtest/ap3/runner.py",
+      "native_backtest/ap3/graph_vintage.py",
+      "native_backtest/ap3/library.py",
+      "native_backtest/ap3/mediators.py",
+      "native_backtest/ap3/mediator_data.py",
+      "native_backtest/ap3/evidence_pool.py",
+      "native_backtest/ap3/corpus.py",
+      "native_backtest/ap3/fomc_calendar.py",
+      "native_backtest/ap3/llm_client.py",
+      "native_backtest/ap3/reliability.py",
+      "native_backtest/scripts/ap3_corpus_fetch.py",
+      "native_backtest/scripts/ap3_corpus_build.py",
+      "native_backtest/scripts/ap3_g3b_fixtures.py",
+      "native_backtest/scripts/build_ap3_libraries.py",
+      "stage2/scoring/fetch_pinned_inputs.py",
+      "stage2/scoring/stage2_backtest.py"
+    ],
+    "pinned_input_manifests": [
+      {
+        "manifest": "stage2/reproducibility/stage2_data_snapshot_manifest_v3_2026-10-27.json",
+        "out": "stage2/data/_pinned"
+      },
+      {
+        "manifest": "native_backtest/config/ap3_mediator_manifest_v1.json",
+        "out": "stage2/data/_pinned"
+      },
+      {
+        "manifest": "native_backtest/config/ap3_mediator_manifest_v2.json",
+        "out": "stage2/data/_pinned"
+      },
+      {
+        "manifest": "native_backtest/config/ap3_claims_manifest_v1.json",
+        "out": "native_backtest/data/_external"
+      },
+      {
+        "manifest": "native_backtest/config/native_data_manifest_v1.json",
+        "out": "stage2/data/_pinned"
+      }
+    ]
+  },
+  "causetrace": {
+    "repo": "claireoh-duke/CauseTrace",
+    "commit": "82abe0ac1f816cff4b5c51a9c23fb5bd3dfab267",
+    "note": "Maintained by the Knowledge Graph team; never modified here. Used through ProtoFin's byte-identical vendored copy, which bootstrap verifies against these upstream git blob SHAs.",
+    "vendored_in_protofin": "native_backtest/vendor/causetrace_82abe0a",
+    "git_blob_sha": {
+      "causetrace/__init__.py": "c15cf4b3527e9ca421735f3525c11a2b334f9cbd",
+      "causetrace/config.py": "b63d3969f145de53665033e86adfd436f07f4f5e",
+      "causetrace/evidence.py": "b0769977ef8e8bd3d88b08174abcfed6874db782",
+      "causetrace/explain.py": "0e8fefc78529080c0330fb7af654f7f511f063fb",
+      "causetrace/graph.py": "5eca8c035a2cbc78de0073efad9324094c4d0159",
+      "causetrace/labels.py": "af76fd60e3956a74df4429fba52ab84806078295",
+      "causetrace/paths.py": "b292aa0a377d8c07956718d90aaad822bcffc15c"
+    },
+    "claim_data": "Garg & Fetzer causal-claims shards, pinned by ProtoFin's native_backtest/config/ap3_claims_manifest_v1.json (no published licence: fetched for local research use, never committed)"
+  },
+  "bloomberg_workbook": {
+    "file": "deterministic_data2_policy_extended_COPY.xlsx",
+    "sha256": "646659645244e6d6ed478ab82f75c62fc8f8b0c112c1021d75b9afd8e77e57d1",
+    "source": "Duke SharePoint (team access only). Copy of 'deterministic_data2 - Oct26.xlsx' with policy sheets extended; this exact file built ProtoFin's canonical panel model_scoring_panel_E4_meanrule.csv (stage2_data_snapshot_manifest_v3).",
+    "licence": "Bloomberg-derived, restricted: never committed; derived tables are written only under external/ (git-ignored)",
+    "env_var": "CAUSAL_RAG_BLOOMBERG_XLSX"
+  }
+}

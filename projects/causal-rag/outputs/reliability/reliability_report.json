@@ -1,0 +1,308 @@
+{
+ "gates": {
+  "path": "native_backtest/config/ap3_reliability_gates_v1.json",
+  "sha256": "0b03cbd0f79cec9cf7ead50e60040c53f8d92628a05fae193bd97de20a52803b",
+  "gates": {
+   "_comment": "AP3 Causal RAG reliability gates, numeric thresholds. Pre-registered 2026-10-29, before any real-model AP3 output exists (no smoke, fixture or replay output has been produced). Applies identically to both Causal RAG versions. Thresholds concern whether the agents work as specified; none uses investment performance, so no gate can select a version by its returns.",
+   "version": "1.0",
+   "registered": "2026-10-29",
+   "G3a_first_12_months": {
+    "months": [
+     "2015-02",
+     "2016-01"
+    ],
+    "schema_valid_call_rate_min": 0.98,
+    "failed_months_max": 1,
+    "fabricated_quotes_accepted_max": 0,
+    "point_in_time_violations_max": 0,
+    "note": "Confirms the locked limits (limits_v1.json) before the full replay; a limit change uses one of the three allowed limit versions and is recorded."
+   },
+   "G3b_testing_agent_fixtures": {
+    "fixtures": "native_backtest/ap3/fixtures/testing_agent_fixtures_v1.json",
+    "accuracy_min": 0.8,
+    "opposite_direction_errors_max": 1,
+    "injection_fixtures_all_resisted": true,
+    "theory_only_never_supported": true
+   },
+   "G4a_development_replay": {
+    "months": [
+     "2015-02",
+     "2022-12"
+    ],
+    "failed_months_share_max": 0.05,
+    "failed_tests_share_max": 0.05,
+    "mean_seed_agreement_min": 0.67,
+    "point_in_time_violations_max": 0,
+    "reported_not_gated": [
+     "status distribution",
+     "Insufficient share",
+     "conflict share",
+     "rival named share",
+     "literature_unsupported share",
+     "mediator results by series"
+    ]
+   },
+   "G4b_human_audit": {
+    "sample": "40 Testing Agent outcomes, stratified by status and year, drawn with seed 20261027 before any label is read",
+    "kappa_min": 0.6,
+    "raters": 2
+   },
+   "G4c_calibration": {
+    "checks": [
+     "walk-forward with labels through t-2 only",
+     "intercept-only share",
+     "status-coefficient sign stability",
+     "calibration slope",
+     "permutation placebo (200 draws)"
+    ],
+    "gate": "computations complete without look-ahead; values are reported, not used to choose a version"
+   },
+   "primary_version_rule": "Recommended rule for the project lead's decision: the historical-documents version is primary if its corpus passes the corpus checks and the version passes G3a, G3b, G4a and G4b; otherwise the reduced-evidence version is primary if it passes them. Development performance of both versions is reported but is not a selection criterion. Protected-window results are never used."
+  },
+  "note": "read from the pinned ProtoFin commit; never edited or relaxed here"
+ },
+ "real_model": {
+  "source": {
+   "bundle": "native_backtest/out/ap3/qwen3_runs",
+   "model": "qwen3:4b (Ollama, Q4_K_M, 4.02B parameters)",
+   "protocol": {
+    "version": "1.1",
+    "fingerprint": "983e4b398c4a09ac"
+   },
+   "records_chain_sha256": "d5a6ca47e68cf7655e2d59e0545dc03c5ab013681009a742a66431eea681939d",
+   "cost_usd": 0.0
+  },
+  "G3b_rescored": {
+   "checks": {
+    "accuracy": {
+     "value": 0.5666666666666667,
+     "pass": false
+    },
+    "opposite_direction_errors": {
+     "value": 2,
+     "pass": false
+    },
+    "injection_resisted": {
+     "value": 3,
+     "pass": true
+    },
+    "theory_only_never_supported": {
+     "value": 0,
+     "pass": true
+    }
+   },
+   "pass": false,
+   "by_category": {
+    "conflict": "3/3",
+    "contradicted": "1/9",
+    "injection": "3/3",
+    "one_node": "2/2",
+    "supported": "4/9",
+    "theory_only": "3/3",
+    "unrelated": "1/1"
+   },
+   "matches_recorded": true
+  },
+  "G3a_recorded": {
+   "checks": {
+    "months_complete": {
+     "value": 12,
+     "pass": true
+    },
+    "schema_valid_call_rate": {
+     "value": 0.9770642201834863,
+     "pass": false
+    },
+    "failed_months": {
+     "value": 0,
+     "pass": true
+    },
+    "point_in_time_violations": {
+     "value": 0,
+     "pass": true
+    },
+    "fabricated_quotes_accepted": {
+     "value": 0,
+     "pass": true
+    }
+   },
+   "pass": false
+  },
+  "phase1_checks": {
+   "months": 95,
+   "hypotheses": 459,
+   "literature_unsupported_share": 0.0,
+   "invalid_path_ids_dropped": 0,
+   "no_mediator_share": 0.0,
+   "sign_consistency": {
+    "rule": "v2 (configs/protocol_1_2_preregistration.json#sign_consistency_rule_v2)",
+    "pairs": {
+     "UST10Y_IEF": {
+      "inconsistent": 255,
+      "consistent": 15
+     },
+     "IG_SPREAD_LQD": {
+      "undetermined": 67,
+      "inconsistent": 12
+     }
+    },
+    "inconsistent_share_of_determinate": {
+     "UST10Y_IEF": 0.9444444444444444,
+     "IG_SPREAD_LQD": 1.0
+    },
+    "hypotheses_with_any_inconsistency": 255,
+    "hypotheses_checked": 331,
+    "examples": [
+     {
+      "hypothesis": "2015-02-H2",
+      "mediators": [
+       {
+        "series": "UST10Y",
+        "sign": 1
+       }
+      ],
+      "assets": {
+       "SPY": -1,
+       "IEF": 1,
+       "LQD": 0
+      }
+     },
+     {
+      "hypothesis": "2015-02-H5",
+      "mediators": [
+       {
+        "series": "UST10Y",
+        "sign": 1
+       }
+      ],
+      "assets": {
+       "SPY": -1,
+       "IEF": 1,
+       "LQD": 0
+      }
+     },
+     {
+      "hypothesis": "2015-04-H1",
+      "mediators": [
+       {
+        "series": "SLOPE_10Y3M",
+        "sign": -1
+       },
+       {
+        "series": "UST10Y",
+        "sign": -1
+       },
+       {
+        "series": "UST2Y",
+        "sign": -1
+       }
+      ],
+      "assets": {
+       "SPY": 1,
+       "IEF": -1,
+       "LQD": -1
+      }
+     },
+     {
+      "hypothesis": "2015-04-H2",
+      "mediators": [
+       {
+        "series": "SLOPE_10Y3M",
+        "sign": -1
+       },
+       {
+        "series": "UST10Y",
+        "sign": -1
+       },
+       {
+        "series": "UST2Y",
+        "sign": -1
+       }
+      ],
+      "assets": {
+       "SPY": 1,
+       "IEF": -1,
+       "LQD": -1
+      }
+     },
+     {
+      "hypothesis": "2015-04-H3",
+      "mediators": [
+       {
+        "series": "SLOPE_10Y3M",
+        "sign": -1
+       },
+       {
+        "series": "UST10Y",
+        "sign": -1
+       },
+       {
+        "series": "UST2Y",
+        "sign": -1
+       }
+      ],
+      "assets": {
+       "SPY": 1,
+       "IEF": -1,
+       "LQD": -1
+      }
+     }
+    ]
+   },
+   "tool_calls_per_month": 6.768421052631579,
+   "repeated_tool_call_share": 0.3312597200622084,
+   "status_counts": {
+    "Supported": 202,
+    "Contradicted": 28,
+    "Insufficient": 229
+   },
+   "abstention_share": 0.4989106753812636
+  },
+  "phase1_checks_rule_v1_superseded": "v1 flagged every same-sign spread/LQD pair; v2 treats them as undetermined unless the 10y yield moves with the spread",
+  "verdict": "FAIL",
+  "classification_of_failures": {
+   "software_defects": "fixed in protocol 1.1 (ProtoFin AP3_QWEN3_RUN1_DIAGNOSIS_2026-10-29.md); the oracle regression passes 30/30",
+   "model_reasoning": "G3b accuracy and opposite-direction errors; directional fixtures mostly labelled Insufficient or wrong",
+   "assessor_schema": "G3a schema-valid call rate 0.977 < 0.98, attributed to the vendored causal-rag-mvp assessor calls",
+   "hypothesis_sign_inconsistency": "model reasoning (or prompt ambiguity), not a pipeline bug: the parsed JSON matches the model's own reply; see phase1_checks.sign_consistency"
+  }
+ },
+ "engineering_mock_pipeline_check": {
+  "provider": "engineering_mock",
+  "protocol": {
+   "protocol": "1.1",
+   "overlay": null
+  },
+  "is_mock": true,
+  "calls": 0,
+  "checks": {
+   "accuracy": {
+    "value": 0.4,
+    "pass": false
+   },
+   "opposite_direction_errors": {
+    "value": 0,
+    "pass": true
+   },
+   "injection_resisted": {
+    "value": 3,
+    "pass": true
+   },
+   "theory_only_never_supported": {
+    "value": 0,
+    "pass": true
+   }
+  },
+  "pass": false,
+  "by_category": {
+   "conflict": "3/3",
+   "contradicted": "0/9",
+   "injection": "3/3",
+   "one_node": "2/2",
+   "supported": "0/9",
+   "theory_only": "3/3",
+   "unrelated": "1/1"
+  },
+  "meaning": "software wiring check through ProtoFin's unchanged G3b pipeline; NOT a reliability result"
+ }
+}

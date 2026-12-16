@@ -1,0 +1,25 @@
+{
+  "_comment": "Pre-registration of AP3 agent protocol 1.2 (a prompt-only change). Registered 2026-11-04, before any protocol-1.2 output exists. Applied in this repository as a runtime overlay on ProtoFin's protocol 1.1 (ProtoFin's files are not edited). Gates, thresholds, fixtures, limits, seeds, temperatures, model, schemas, assessor and rubric are unchanged, so 1.1 and 1.2 results are comparable.",
+  "version": "1.2",
+  "registered": "2026-11-04",
+  "base_protocol": {"version": "1.1", "protofin_commit": "5d845e2cabf33b58c185a580c287de28507f45eb", "fingerprint_files": "native_backtest/ap3/protocol.py FILES"},
+  "motivation": "In the protocol-1.1 qwen3:4b development run, 255 of 270 hypotheses that predicted both a 10-year Treasury yield move and an IEF direction gave them the same sign (225 'yields down, IEF down'), contradicting bond pricing. The prompt says only '+1 (up)' for each asset and labels IEF '7-10 year Treasuries', which a model can read as yields.",
+  "change": {
+    "component": "Hypothesis Agent system prompt (native_backtest/ap3/hypothesis_agent.py SYSTEM)",
+    "insert_after_rule": 6,
+    "new_rule_7": "7. Directions for SPY, IEF and LQD refer to the ETF's PRICE (total return), never to a yield or spread. Mediator signs refer to the level of the series: for UST2Y, UST10Y, SLOPE_10Y3M, BEI5Y, IG_SPREAD and FF_FUTURES_6M, +1 means the yield, spread or rate RISES. Bond prices move opposite to yields: if you expect UST10Y to rise, IEF is -1; if you expect it to fall, IEF is +1. LQD's price falls when Treasury yields and/or IG_SPREAD rise and rises when they fall; if they move in opposite directions, state which dominates or use 0. Check every hypothesis for these signs before answering.",
+    "unchanged": ["rules 1-6", "tool specifications", "turn schema", "limits_v1.json", "Testing Agent prompts and schema", "causal-rag-mvp assessor", "rubric", "seeds", "temperatures"]
+  },
+  "evaluation_plan": {
+    "gates": "native_backtest/config/ap3_reliability_gates_v1.json, unchanged (G3a: 2015-02..2016-01; G3b: 30 fixtures)",
+    "model": "qwen3:4b @ 359d7dd4bcda (Ollama, free local inference), the same model as the protocol-1.1 run",
+    "primary_comparison": "G3a gate checks under 1.2 vs 1.1 on the same 12 months; sign-consistency rate (configs: agents reliability rule v2) under 1.2 vs 1.1",
+    "g3b_note": "G3b exercises only the Testing Agent, whose prompts 1.2 does not change; it is re-run under 1.2 for completeness, and any difference reflects hardware/runtime non-determinism, not the change",
+    "not_permitted": "No tuning of the new rule on G3a/G3b outcomes; any further change is protocol 1.3 with a new registration"
+  },
+  "sign_consistency_rule_v2": {
+    "UST10Y_IEF": "inconsistent when the hypothesis gives UST10Y and IEF the same nonzero sign. Over a 1M horizon IEF's carry (~0.15-0.25%) can offset only a yield rise of ~2-3 bp (duration ~7.5), far below a typical monthly move (~25 bp SD), so a directional same-sign pair is treated as inconsistent",
+    "IG_SPREAD_LQD": "determinate only when UST10Y is also predicted with the same sign as IG_SPREAD (all-in yield moves unambiguously); then LQD must have the opposite sign. If UST10Y is absent or has the opposite sign, the pair is undetermined, not inconsistent",
+    "UST2Y_or_SLOPE_vs_IEF": "not checked: curve twists make the IEF sign undetermined"
+  }
+}

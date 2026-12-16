@@ -1,0 +1,44 @@
+{
+ "upstream_pins": {
+  "executed": true
+ },
+ "pinned_inputs_hash_check": {
+  "executed": true
+ },
+ "bloomberg_events": {
+  "executed": true
+ },
+ "kg_mechanism_confirmation": {
+  "executed": true
+ },
+ "document_ingestion": {
+  "executed": true
+ },
+ "document_retrieval_examples": {
+  "executed": true
+ },
+ "empirical_validation_training_end": {
+  "executed": true
+ },
+ "empirical_validation_development_end": {
+  "executed": true
+ },
+ "walkforward_development": {
+  "executed": true
+ },
+ "sensitivity_M1_development_end": {
+  "executed": true
+ },
+ "pipeline_2019-07": {
+  "executed": true
+ },
+ "pipeline_2020-08": {
+  "executed": true
+ },
+ "pipeline_2021-05": {
+  "executed": true
+ },
+ "reliability": {
+  "executed": true
+ }
+}
