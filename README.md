@@ -24,13 +24,15 @@ The other branches of these repositories are kept as `sources/<repo>/<branch>`. 
 
 The people below wrote the commits in the source repositories, identified from commit metadata and the GitHub accounts GitHub links those commits to. Their commits keep their original authorship in this repository's history.
 
+Listed alphabetically by first name where available; otherwise by GitHub username.
+
 | Person | GitHub | Where their commits are |
 |---|---|---|
-| Diwas Puri | [@androidilicious](https://github.com/androidilicious) | ProtoFin: `main` and most ProtoFin branches (commits appear under both "androidilicious" and "Diwas Puri") |
-| yangqy03 | [@yangqy03](https://github.com/yangqy03) | ProtoFin: the deterministic model on `main` (pull requests #2 and #3) and the `deterministic-model` branch |
 | Ammy Lin | [@ammylin](https://github.com/ammylin) | ProtoFin branches `deterministic-model` and `fix/deterministic-backtest`, kept here as `sources/protofin/deterministic-model` and `sources/protofin/fix/deterministic-backtest`. Not on ProtoFin `main`. |
 | claireoh-duke | [@claireoh-duke](https://github.com/claireoh-duke) | CauseTrace (`projects/causetrace/`) |
+| Diwas Puri | [@androidilicious](https://github.com/androidilicious) | ProtoFin: `main` and most ProtoFin branches (commits appear under both "androidilicious" and "Diwas Puri") |
 | Farnoosh Memari | [@FarnooshMemari](https://github.com/FarnooshMemari) | causal-rag, causal-rag-mvp, Temp (`experiments/protofin-comparison/`), both demos, and several ProtoFin branches. Maintains this consolidated repository. |
+| yangqy03 | [@yangqy03](https://github.com/yangqy03) | ProtoFin: the deterministic model on `main` (pull requests #2 and #3) and the `deterministic-model` branch |
 
 Names are shown as they appear on GitHub profiles or in commit metadata; where a profile gives no name, the username is shown. androidilicious, claireoh-duke, yangqy03 and Ammy Lin are team members invited to collaborate on this repository with Write access (invitations sent 2026-12-16).
 
