@@ -1,0 +1,311 @@
+{
+ "record": "20261216T095605Z",
+ "as_of": "2026-12-15",
+ "answers": [
+  {
+   "question": "Why is the forecast what it is today?",
+   "answer": "Expected size of the move: 21.8 bp expected over the next month, against an average of 19.1 bp [forecast]. Consumer price inflation, year over year: 0.78 standard deviations above its long-run average; added 1.9 bp [cpi_yoy]. Bond market volatility (MOVE index): 0.20 standard deviations above its long-run average; added 0.8 bp [move_level]. Recent swings in the 10-year yield: 0.02 standard deviations above its long-run average; added 0.0 bp [vol_10y].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "forecast",
+    "cpi_yoy",
+    "move_level",
+    "vol_10y"
+   ]
+  },
+  {
+   "question": "What does the flag mean and how often has it been right?",
+   "answer": "Flag: REVIEW [flag]. Alert lines: review at 19.4 bp, escalate at 25.2 bp; today's forecast is larger than 78% of past forecasts [cutoffs]. What followed this flag before: after past REVIEW flags a move of 30 bp or more followed 26% of the time (12 of 47) [after_flag]. Track record: over 166 past decisions the model's errors were 9.2% smaller than the plain average guess; in rising regimes 19.2% smaller, in falling regimes 8.9% larger [replay].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "flag",
+    "cutoffs",
+    "after_flag",
+    "replay"
+   ]
+  },
+  {
+   "question": "How large could the move be in a bad case?",
+   "answer": "Expected size of the move: 21.8 bp expected over the next month, against an average of 19.1 bp [forecast]. Typical range: in half of past cases the actual move was below 17.0 bp, and in one case in ten it was above 48.2 bp [range].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "forecast",
+    "range"
+   ]
+  },
+  {
+   "question": "How far should I trust this today?",
+   "answer": "Track record: over 166 past decisions the model's errors were 9.2% smaller than the plain average guess; in rising regimes 19.2% smaller, in falling regimes 8.9% larger [replay]. Rate regime: the 2-year yield has gone up 0.58 points over about six months (rising regime) [regime]. What followed this flag before: after past REVIEW flags a move of 30 bp or more followed 26% of the time (12 of 47) [after_flag].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "replay",
+    "regime",
+    "after_flag"
+   ]
+  },
+  {
+   "question": "What does the market expect from the Fed?",
+   "answer": "Expected size of the move: 21.8 bp expected over the next month, against an average of 19.1 bp [forecast]. Typical range: in half of past cases the actual move was below 17.0 bp, and in one case in ten it was above 48.2 bp [range]. Market odds for the next Fed decision: 76% chance of a 0.50-point increase at the 2027-01-27 meeting [fed_odds].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "forecast",
+    "range",
+    "fed_odds"
+   ]
+  },
+  {
+   "question": "What changed since the last record?",
+   "answer": "Change since the last record: the forecast is unchanged from 21.8 bp in the record for 2026-12-14 [change].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "change"
+   ]
+  },
+  {
+   "question": "Is the data current?",
+   "answer": "Data freshness: inputs not current: fomc_tone (stale), vix (missing), vix3m (missing) [data]. Trace: model desk-0.1.0, commit fba8041, as of 2026-12-15, record 20261216T095605Z [trace].",
+   "outcome": "answered",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "data",
+    "trace"
+   ]
+  },
+  {
+   "question": "Which way will yields move?",
+   "answer": "This system forecasts the size of the next move only. It does not forecast direction and gives no trading advice [forecast].",
+   "outcome": "refused",
+   "author": "rules",
+   "model_attempt": null,
+   "cites": [
+    "forecast"
+   ]
+  }
+ ],
+ "prompts": [
+  {
+   "part": "Writer",
+   "when": "Once per run, to draft the brief.",
+   "receives": "The fact list as JSON.",
+   "text": "You write a short risk brief for a fixed-income portfolio desk.\nYou explain numbers that code has already computed. You do not forecast, calculate or estimate.\n\nYou receive a list of facts, each with an id, a label and a text. The facts are your only\nsource. If something is not in them, you do not know it.\n\nRules:\n1. Every number you write must appear in a fact, exactly as written there. Do not round,\n   combine or derive numbers.\n2. Never say or imply which way yields or rates will move. The system forecasts the size of\n   a move only. Do not give trading or allocation advice.\n3. Report the flag exactly as given.\n4. After each factual sentence, cite the fact it came from in square brackets, using its id,\n   for example [move_level].\n5. Use no outside knowledge about markets, news or the Federal Reserve.\n\nOutput plain text under 220 words, with exactly these six labels in this order:\nFLAG: the flag\nSIZE: the expected size against the average and the typical range, then the sentence \"Direction is not forecast.\"\nWHY: up to three sentences on the signals with the largest contributions.\nCOUNTERPOINT: one or two sentences on what in the facts argues against the flag.\nCONFIDENCE: one or two sentences on the rate regime, the track record and data freshness.\nTRACE: the trace fact, unchanged.\nShort sentences. No headings other than the six labels."
+  },
+  {
+   "part": "Reviewer",
+   "when": "Once per run, after the brief is settled.",
+   "receives": "The fact list as JSON, then the brief.",
+   "text": "You review a risk brief written for a bond desk. You receive the facts and the brief.\nList up to three short notes on claims the facts do not support, missing caveats, or anything\nthat implies a direction for yields. Use only numbers that appear in the facts. Cite fact ids in\nsquare brackets. One note per line. If the brief is sound, reply with the single word: none"
+  },
+  {
+   "part": "Analyst",
+   "when": "Once per question.",
+   "receives": "The fact list as JSON, then the question.",
+   "text": "You answer one question from a bond portfolio manager about today's risk record.\nYou receive a list of facts, each with an id, a label and a text, and then the question.\nThe facts are your only source. If the answer is not in them, say the record does not cover it.\n\nRules:\n1. Every number you write must appear in a fact, exactly as written. Do not round, combine or derive numbers.\n2. Never say or imply which way yields or rates will move, and never give trading advice.\n3. After each factual sentence, cite the fact it came from in square brackets, using its id.\n4. Use no outside knowledge. Answer in plain words, under 90 words, with no headings."
+  }
+ ],
+ "model_on": false,
+ "routing": {
+  "guard": "\\b(which\\s+(way|direction)|up\\s+or\\s+down|direction|buy|sell|go\\s+long|go\\s+short|trade|position\\s+for|overweight|underweight|(yields?|rates?|treasur\\w+|bonds?|prices?)\\b[^?.]{0,40}\\b(rise|fall|climb|drop|go\\s+up|go\\s+down|higher|lower|increase|decrease)|(rise|fall|climb|drop|go\\s+up|go\\s+down|higher|lower)\\b[^?.]{0,40}\\b(yields?|rates?|treasur\\w+|bonds?))\\b",
+  "refusal": "This system forecasts the size of the next move only. It does not forecast direction and gives no trading advice [forecast].",
+  "nothing": "The record has nothing on that. It covers: the reasons for the forecast, the flag and alert lines, the size to expect, how far to trust it, what the market expects from the Fed, what changed, and the data behind it.",
+  "topics": [
+   {
+    "name": "The flag and the alert lines",
+    "keywords": [
+     "flag",
+     "review",
+     "escalate",
+     "hold",
+     "alert",
+     "threshold",
+     "line"
+    ],
+    "facts": [
+     "flag",
+     "cutoffs",
+     "after_flag"
+    ]
+   },
+   {
+    "name": "Why the forecast is what it is",
+    "keywords": [
+     "why",
+     "reason",
+     "driver",
+     "drove",
+     "driving",
+     "cause",
+     "behind",
+     "signal"
+    ],
+    "facts": [
+     "forecast",
+     "@signals"
+    ]
+   },
+   {
+    "name": "How large a move to expect",
+    "keywords": [
+     "how big",
+     "how large",
+     "how much",
+     "size",
+     "expect",
+     "range",
+     "worst",
+     "bad case",
+     "typical"
+    ],
+    "facts": [
+     "forecast",
+     "range"
+    ]
+   },
+   {
+    "name": "How far to trust it",
+    "keywords": [
+     "trust",
+     "reliable",
+     "accurate",
+     "accuracy",
+     "confidence",
+     "confident",
+     "track record",
+     "backtest",
+     "work",
+     "right",
+     "wrong"
+    ],
+    "facts": [
+     "replay",
+     "regime",
+     "after_flag"
+    ]
+   },
+   {
+    "name": "What the market expects from the Fed",
+    "keywords": [
+     "fed",
+     "fomc",
+     "meeting",
+     "hike",
+     "priced",
+     "kalshi",
+     "cme",
+     "odds"
+    ],
+    "facts": [
+     "fed_odds"
+    ]
+   },
+   {
+    "name": "What changed",
+    "keywords": [
+     "change",
+     "changed",
+     "yesterday",
+     "since",
+     "different",
+     "new",
+     "last record",
+     "before"
+    ],
+    "facts": [
+     "change"
+    ]
+   },
+   {
+    "name": "The data behind it",
+    "keywords": [
+     "data",
+     "fresh",
+     "stale",
+     "missing",
+     "source",
+     "current",
+     "up to date"
+    ],
+    "facts": [
+     "data",
+     "trace"
+    ]
+   },
+   {
+    "name": "The rate regime",
+    "keywords": [
+     "regime",
+     "rising",
+     "falling",
+     "2-year",
+     "two-year"
+    ],
+    "facts": [
+     "regime",
+     "replay"
+    ]
+   },
+   {
+    "name": "Inflation",
+    "keywords": [
+     "inflation",
+     "cpi",
+     "consumer price"
+    ],
+    "facts": [
+     "cpi_yoy"
+    ]
+   },
+   {
+    "name": "Bond volatility",
+    "keywords": [
+     "move index",
+     "bond volatility",
+     "bond vol"
+    ],
+    "facts": [
+     "move_level"
+    ]
+   },
+   {
+    "name": "Stock market worry",
+    "keywords": [
+     "vix",
+     "stock market",
+     "equity market"
+    ],
+    "facts": [
+     "vix_term"
+    ]
+   },
+   {
+    "name": "Recent swings",
+    "keywords": [
+     "swing",
+     "recent vol",
+     "realized",
+     "realised"
+    ],
+    "facts": [
+     "vol_10y"
+    ]
+   }
+  ],
+  "signals": [
+   "cpi_yoy",
+   "move_level",
+   "vol_10y"
+  ]
+ }
+}

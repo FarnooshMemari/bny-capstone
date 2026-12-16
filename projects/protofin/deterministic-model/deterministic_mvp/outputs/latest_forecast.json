@@ -1,0 +1,9 @@
+{
+  "decision_date": "2026-10-31",
+  "forecast_horizon": "next month",
+  "forecasts": {
+    "equity": 0.005152805208429746,
+    "treasury": -0.0013080224039856664,
+    "ig_credit": -0.0004608583473607805
+  }
+}
