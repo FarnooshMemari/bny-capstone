@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T16:08:03+00:00",
+ "generated_at": "2026-12-16T09:56:04+00:00",
  "plugins": [
   {
    "plugin": "treasury_yields",
@@ -10,7 +10,7 @@
     "us2y",
     "us3m"
    ],
-   "readings": 1461,
+   "readings": 1464,
    "added": {
     "backfill": 0,
     "live": 3,
@@ -26,11 +26,11 @@
     "epu",
     "gpr"
    ],
-   "readings": 30646,
+   "readings": 30647,
    "added": {
     "backfill": 0,
-    "live": 10,
-    "revision": 36
+    "live": 1,
+    "revision": 14
    },
    "status": "ok"
   },
@@ -52,12 +52,12 @@
  ],
  "store": {
   "epu": {
-   "rows": 15706,
-   "live": 26,
+   "rows": 15721,
+   "live": 27,
    "backfill": 15297,
-   "revision": 383,
+   "revision": 397,
    "first": "1985-01-01",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "fomc_tone": {
    "rows": 158,
@@ -76,28 +76,28 @@
    "last": "2026-12-14"
   },
   "us10y": {
-   "rows": 16222,
-   "live": 6995,
+   "rows": 16223,
+   "live": 6996,
    "backfill": 9227,
    "revision": 0,
    "first": "1962-01-02",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "us2y": {
-   "rows": 12630,
-   "live": 3403,
+   "rows": 12631,
+   "live": 3404,
    "backfill": 9227,
    "revision": 0,
    "first": "1976-06-01",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "us3m": {
-   "rows": 11320,
-   "live": 2096,
+   "rows": 11321,
+   "live": 2097,
    "backfill": 9224,
    "revision": 0,
    "first": "1981-09-01",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   }
  },
  "alerts": [
@@ -105,14 +105,14 @@
    "id": "us10y_jump",
    "title": "10-year yield jump",
    "status": "ok",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "target": "us10y",
-   "target_value": 4.86,
+   "target_value": 4.84,
    "horizon_days": 20,
    "threshold": 0.25,
-   "score": 23,
-   "low": 15,
-   "high": 31,
+   "score": 25,
+   "low": 17,
+   "high": 33,
    "level": "low",
    "base": 30,
    "signals_used": 4,
@@ -123,11 +123,11 @@
      "label": "2-year Treasury yield, 20-day change",
      "series": "us2y",
      "status": "ok",
-     "reading_date": "2026-12-14",
-     "reading": 4.72,
+     "reading_date": "2026-12-15",
+     "reading": 4.67,
      "z": -1.34,
      "R": 1.0,
-     "S": 0.448,
+     "S": 0.446,
      "P": 1.0,
      "H": 0.582,
      "H_default": false,
@@ -144,16 +144,16 @@
      "status": "ok",
      "reading_date": "2026-09-16",
      "reading": 0.416,
-     "z": 1.48,
+     "z": 1.47,
      "R": 0.9,
-     "S": 0.493,
+     "S": 0.491,
      "P": 1.0,
-     "H": 0.505,
+     "H": 0.504,
      "H_default": false,
-     "events": 1151,
+     "events": 1152,
      "hit_rate": 0.172,
      "base_rate": 0.17,
-     "points": 9.0,
+     "points": 8.9,
      "text": "Fed statement tone (hawkish minus dovish) is 1.5 standard deviations above its normal"
     },
     {
@@ -161,19 +161,19 @@
      "label": "Economic policy uncertainty, 30-day mean",
      "series": "epu",
      "status": "ok",
-     "reading_date": "2026-12-14",
-     "reading": 458.81,
-     "z": 2.03,
+     "reading_date": "2026-12-15",
+     "reading": 339.9,
+     "z": 1.6,
      "R": 0.6,
-     "S": 0.678,
+     "S": 0.534,
      "P": 0.7,
      "H": 0.662,
      "H_default": false,
      "events": 2018,
      "hit_rate": 0.225,
      "base_rate": 0.17,
-     "points": -7.5,
-     "text": "Economic policy uncertainty, 30-day mean is 2.0 standard deviations above its normal"
+     "points": -5.9,
+     "text": "Economic policy uncertainty, 30-day mean is 1.6 standard deviations above its normal"
     },
     {
      "id": "gpr_mean30",
@@ -184,7 +184,7 @@
      "reading": 73.4087,
      "z": -0.87,
      "R": 0.6,
-     "S": 0.289,
+     "S": 0.291,
      "P": 0.7,
      "H": 0.484,
      "H_default": false,
