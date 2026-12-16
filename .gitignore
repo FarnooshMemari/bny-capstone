@@ -2,3 +2,10 @@
 .DS_Store
 .env
 **/.env
+
+# Restricted Bloomberg-derived workbooks (BDH pulls with Bloomberg consensus fields).
+# They are not part of the current tree; obtain them through the team's restricted channel
+# and place them locally. See docs/HANDOFF.md "Restricted and external data".
+projects/protofin/deterministic-model/*.xlsx
+experiments/protofin-comparison/deterministic-model/*.xlsx
+projects/causal-rag/external/
