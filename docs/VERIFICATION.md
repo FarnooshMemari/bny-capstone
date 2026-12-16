@@ -122,3 +122,18 @@ No paid API was called and no LLM was queried. The only network use was dependen
 - CauseTrace end to end, causal-rag beyond its unit tests, and any Bloomberg-dependent build, because the data was unavailable or restricted.
 - Whether the published sites (protofin.pages.dev, the GitHub Pages sites) match these files. They were not visited.
 - Licensing of the Garg & Fetzer claims data and the third-party pinned price files. These are documented by the source teams and were not reviewed here.
+
+## 7. After pushing: fresh clone of the GitHub repository
+
+Repository created private as `FarnooshMemari/bny-capstone`, with GitHub Actions disabled through the API **before** the first push. Pushed `main` and the 27 `sources/…` branches. The Actions run count after the push was 0.
+
+| Check on a fresh `git clone https://github.com/FarnooshMemari/bny-capstone.git` | Result |
+|---|---|
+| Visibility | **PRIVATE** |
+| `main` tree identical to the locally verified tree | **Passed** |
+| 7/7 imported source SHAs are ancestors of `main`; 27/27 `sources/…` branches at their original SHAs | **Passed** |
+| Original author metadata (e.g. `82abe0a` by claireoh-duke, 2026-10-18 16:43:34 -0400) | **Passed** |
+| No Bloomberg workbook in the checked-out files (the only `.xlsx` is the team's signal inventory) | **Passed** |
+| ProtoFin harness tests: OK (85) · causal-rag: 28 passed, 10 skipped · CauseTrace: 53 passed · causal-rag-mvp: 17 passed, cached replay leaves 0 changed files · comparison CI set: 19 passed · demo pipeline: 45 passed · both demo sites: all local assets resolve | **Passed** (same results as sections 4–5) |
+
+Note on reading history: `git log -- <folder>` does not list the imported commits, because they recorded paths at their own repository's root. Use `git log sources/<repo>/<branch>` or the import merge's second parent (`git log <merge>^2`).
