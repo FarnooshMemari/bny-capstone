@@ -4,7 +4,7 @@ This repository consolidates seven source repositories developed across our Duke
 
 The ProtoFin folder also contains the team's most recent work, a desk alert for the size of the next 10-year Treasury yield move (see [The project in brief](#the-project-in-brief)). The components were developed separately: **each still runs on its own, with its own dependencies, and they have not been merged into one pipeline.** Which components call each other and which are only copies is set out in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-> **Data notice.** This repository's preserved history contains Bloomberg-derived data and two Bloomberg workbooks, and its current files contain derived surprise data. The repository owner made it public on 2026-12-16. See [Public release status](#public-release-status).
+> **Data notice.** This repository's preserved history contains Bloomberg-derived data and two Bloomberg workbooks, and its current files contain derived surprise data. The repository owner made it public on 2026-12-16. See [docs/VERIFICATION.md](docs/VERIFICATION.md#8-public-release-assessment-2026-12-16).
 
 ## Source repositories
 
@@ -118,7 +118,7 @@ Full list with how to obtain each: [docs/HANDOFF.md](docs/HANDOFF.md#restricted-
 - **Duplicated code.** `experiments/protofin-comparison` duplicates ProtoFin's `backtest` line, and the demo pipeline duplicates causal-rag-mvp. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says which copy to use for what.
 - **Unmerged ProtoFin branches** hold substantial work that is not in `projects/protofin/`; they are preserved under `sources/protofin/…`.
 - **Known breakages that predate consolidation:** deterministic-model tests need a workbook deleted upstream; 5 comparison tests fail; a pinned data repository (`serorjb/fx_case`) has disappeared, which blocks `causal-rag bootstrap`.
-- **Data governance:** restricted Bloomberg data remains in this repository's history, so it stays private. See [Public release status](#public-release-status).
+- **Data governance:** restricted Bloomberg data remains in this repository's history. See [docs/VERIFICATION.md](docs/VERIFICATION.md#8-public-release-assessment-2026-12-16).
 
 Suggested next steps, each drawn from the open items above (none has been started):
 
@@ -135,14 +135,3 @@ The seven source repositories and their folders are listed in [Source repositori
 Every folder was imported with `git subtree` **without squashing**, so each original commit appears in this repository's history with its original hash, author, date and message (for example, `git log sources/causetrace/main` shows claireoh-duke's commits). A path-filtered `git log -- projects/causetrace` shows only the import and later commits, because the original commits recorded their files at their own repository's root. Use the `sources/…` branches, the import commit's second parent, or `git log --follow` on a file's original path to see who wrote what. Every branch of every source repository is also kept as `sources/<repo>/<branch>`. Full SHAs, branch relationships and the provenance of the Temp copy: [docs/REPOSITORY_SOURCES.md](docs/REPOSITORY_SOURCES.md).
 
 Only Git history was carried over. **Issues, pull requests and their discussions, Actions history, secrets, and Pages or Cloudflare settings stayed in the original repositories**, which are unchanged and remain the place where their owners work. GitHub Actions is disabled here, and nothing in this repository deploys.
-
-## Public release status
-
-**Public since 2026-12-16, by decision of the repository owner, with history unchanged.** That decision covers the Bloomberg-related material below. Whether the licence permits redistributing it is the owner's responsibility; it was not checked as part of building this repository. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md#8-public-release-assessment-2026-12-16).
-
-- **In history only** (removed from the current files): two Bloomberg Terminal workbooks (`deterministic_data1.xlsx`, `deterministic_data2 - Oct26.xlsx`) and a release-level Bloomberg survey table (`clean_releases.csv`).
-- **In the current files:** monthly surprise z-scores calculated from that data. They are in the Stage 2 panels and deterministic-model outputs, and in saved AP3 run records under `experiments/protofin-comparison/native_backtest/out/ap3/`.
-- History was **not** rewritten: every original commit hash is preserved. Removing the raw files would have given new hashes to 90 of the 305 commits.
-- Do not add new Bloomberg exports to this repository. `.gitignore` excludes the known workbook paths and `clean_releases.csv`.
-
-The original public repositories androidilicious/protofin and FarnooshMemari/Temp contain the same files.
