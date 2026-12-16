@@ -4,7 +4,7 @@ This repository consolidates seven source repositories developed across our Duke
 
 The ProtoFin folder also contains the team's most recent work, a desk alert for the size of the next 10-year Treasury yield move (see [The project in brief](#the-project-in-brief)). The components were developed separately: **each still runs on its own, with its own dependencies, and they have not been merged into one pipeline.** Which components call each other and which are only copies is set out in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-> **Visibility: private.** This repository is not ready for public release: restricted Bloomberg data remains in its preserved history. See [Public release status](#public-release-status).
+> **Data notice.** This repository's preserved history contains Bloomberg-derived data and two Bloomberg workbooks, and its current files contain derived surprise data. The repository owner made it public on 2026-12-16. See [Public release status](#public-release-status).
 
 ## Source repositories
 
@@ -138,15 +138,11 @@ Only Git history was carried over. **Issues, pull requests and their discussions
 
 ## Public release status
 
-**This repository is private and should stay private until the decision below is made.** Assessed on 2026-12-16; details in [docs/VERIFICATION.md](docs/VERIFICATION.md#8-public-release-assessment-2026-12-16).
+**Public since 2026-12-16, by decision of the repository owner, with history unchanged.** That decision covers the Bloomberg-related material below. Whether the licence permits redistributing it is the owner's responsibility; it was not checked as part of building this repository. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md#8-public-release-assessment-2026-12-16).
 
-- **Raw Bloomberg data in history.** Two Bloomberg Terminal workbooks (`deterministic_data1.xlsx`, `deterministic_data2 - Oct26.xlsx`) and a release-level Bloomberg survey table (`clean_releases.csv`: actual values plus survey median, average, high, low and standard deviation per Bloomberg ticker) have been removed from the current files but remain in preserved commits.
-- **Bloomberg-derived data in the current files.** Monthly surprise z-scores computed from those workbooks: `experiments/protofin-comparison/stage2/data/model_*panel*.csv` and `stage1_macro_panel_snapshot.csv`, `deterministic-model/deterministic_mvp/outputs/*surprise*`, `model_dataset.csv` and `monthly_features.csv` (in both `projects/protofin/` and `experiments/protofin-comparison/`), plus per-month surprise values inside the saved model runs in `native_backtest/out/ap3/`. These are not raw Bloomberg fields, but they are calculated from them.
-- **Removing the raw data requires rewriting history.** That would give new hashes to 90 of the 305 commits, including ProtoFin `main` back to 2026-10-03 and the imported Temp branch, which breaks the guarantee that original commit hashes are preserved. Removing the derived data as well would rewrite more.
+- **In history only** (removed from the current files): two Bloomberg Terminal workbooks (`deterministic_data1.xlsx`, `deterministic_data2 - Oct26.xlsx`) and a release-level Bloomberg survey table (`clean_releases.csv`).
+- **In the current files:** monthly surprise z-scores calculated from that data. They are in the Stage 2 panels and deterministic-model outputs, and in saved AP3 run records under `experiments/protofin-comparison/native_backtest/out/ap3/`.
+- History was **not** rewritten: every original commit hash is preserved. Removing the raw files would have given new hashes to 90 of the 305 commits.
+- Do not add new Bloomberg exports to this repository. `.gitignore` excludes the known workbook paths and `clean_releases.csv`.
 
-Making this repository public requires one of the following decisions from the repository owner:
-
-1. **Confirmed permission** (under the BNY or Duke Bloomberg licence) to redistribute both the raw workbook content and the derived surprise data publicly. The repository could then be made public as it is. Or:
-2. **Approval to rewrite history**, so that a separate public copy can be published without the restricted files. In that copy, the affected commits would have new hashes and the original hashes would remain only in this private repository. Without redistribution permission for the derived data, those files would also have to be removed or replaced.
-
-The original public repositories androidilicious/protofin and FarnooshMemari/Temp already contain the same files. That is outside the scope of this repository and has not been changed.
+The original public repositories androidilicious/protofin and FarnooshMemari/Temp contain the same files.

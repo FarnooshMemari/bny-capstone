@@ -140,7 +140,7 @@ Note on reading history: `git log -- <folder>` does not list the imported commit
 
 ## 8. Public release assessment (2026-12-16)
 
-The owner asked for the repository to be prepared for public release. **Outcome: it stays private.** Making it public requires either rewriting preserved history or permission to redistribute Bloomberg-derived data, and both are decisions for the owner (see the README's "Public release status").
+The owner asked for the repository to be prepared for public release. **Outcome at assessment: kept private** (see the last row for the owner's later decision). Making it public required either rewriting preserved history or permission to redistribute Bloomberg-derived data, and both are decisions for the owner (see the README's "Public release status").
 
 | Check | Finding |
 |---|---|
@@ -149,4 +149,4 @@ The owner asked for the repository to be prepared for public release. **Outcome:
 | causal-rag hits | Field **names** only, in definitions (`ACTUAL_RELEASE - BN_SURVEY_MEDIAN`) and summary statistics. No Bloomberg values. No action. |
 | Bloomberg-derived data still in the current files | Monthly surprise z-scores: Stage 2 panels (`model_*panel*.csv`, `stage1_macro_panel_snapshot.csv`), deterministic MVP outputs (`surprise_signals.csv`, `model_dataset.csv`, `monthly_features.csv`, `latest_*signal.json`) in both ProtoFin folders, and `surprise_z` values inside saved AP3 run records (`native_backtest/out/ap3/qwen3_runs/months/*.json`). Whether these may be redistributed depends on the Bloomberg licence terms, which have not been resolved. **Not removed**: they are inputs to the comparison and to saved results. |
 | Cost of purging only the raw data (workbooks and `clean_releases.csv`) from history | **90 of 305 commits** would get new hashes: `main`, `sources/protofin/{main,deterministic-model,signal-harness,harness-page,deploy-from-action}`, and `sources/temp/{feature/unified-spytlt-comparison,backup/…}`. That would break the guarantee of preserved hashes. **Not done.** |
-| Visibility | **PRIVATE** (unchanged). GitHub Actions still disabled. |
+| Visibility | Kept **PRIVATE** at assessment time. **Later on 2026-12-16 the owner instructed that the repository be made public as it is, with history unchanged**, and it was made public. Licence permission for the Bloomberg-related material was not verified here. GitHub Actions remains disabled. |
