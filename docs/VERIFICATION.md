@@ -137,3 +137,16 @@ Repository created private as `FarnooshMemari/bny-capstone`, with GitHub Actions
 | ProtoFin harness tests: OK (85) · causal-rag: 28 passed, 10 skipped · CauseTrace: 53 passed · causal-rag-mvp: 17 passed, cached replay leaves 0 changed files · comparison CI set: 19 passed · demo pipeline: 45 passed · both demo sites: all local assets resolve | **Passed** (same results as sections 4–5) |
 
 Note on reading history: `git log -- <folder>` does not list the imported commits, because they recorded paths at their own repository's root. Use `git log sources/<repo>/<branch>` or the import merge's second parent (`git log <merge>^2`).
+
+## 8. Public release assessment (2026-12-16)
+
+The owner asked for the repository to be prepared for public release. **Outcome: it stays private.** Making it public requires either rewriting preserved history or permission to redistribute Bloomberg-derived data, and both are decisions for the owner (see the README's "Public release status").
+
+| Check | Finding |
+|---|---|
+| Raw Bloomberg workbooks in history | `deterministic_data1.xlsx` (introduced in ProtoFin `2d15797`, 2026-10-03, and Temp `06ca2e1`) and `deterministic_data2 - Oct26.xlsx` (ProtoFin `948f22f` and `6ed3e21`, 2026-11-02). Already removed from the current files. |
+| Search for Bloomberg field names (`BN_SURVEY_MEDIAN`, `bloomberg_ticker`, `survey_*`, `actual_first`) in every commit | Found a **release-level Bloomberg survey table**, `deterministic_mvp/outputs/clean_releases.csv`: 744 releases from 2018-12 to 2026-09 for 8 Bloomberg tickers, with ticker, actual, and survey median, average, high, low, std and n. It was in the current tree under `experiments/protofin-comparison/` and in ProtoFin history (`outputs/` and `site/data/`). **Removed from the current files** in its own commit and git-ignored; it remains in history. |
+| causal-rag hits | Field **names** only, in definitions (`ACTUAL_RELEASE - BN_SURVEY_MEDIAN`) and summary statistics. No Bloomberg values. No action. |
+| Bloomberg-derived data still in the current files | Monthly surprise z-scores: Stage 2 panels (`model_*panel*.csv`, `stage1_macro_panel_snapshot.csv`), deterministic MVP outputs (`surprise_signals.csv`, `model_dataset.csv`, `monthly_features.csv`, `latest_*signal.json`) in both ProtoFin folders, and `surprise_z` values inside saved AP3 run records (`native_backtest/out/ap3/qwen3_runs/months/*.json`). Whether these may be redistributed depends on the Bloomberg licence terms, which have not been resolved. **Not removed**: they are inputs to the comparison and to saved results. |
+| Cost of purging only the raw data (workbooks and `clean_releases.csv`) from history | **90 of 305 commits** would get new hashes: `main`, `sources/protofin/{main,deterministic-model,signal-harness,harness-page,deploy-from-action}`, and `sources/temp/{feature/unified-spytlt-comparison,backup/…}`. That would break the guarantee of preserved hashes. **Not done.** |
+| Visibility | **PRIVATE** (unchanged). GitHub Actions still disabled. |
