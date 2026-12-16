@@ -1,3 +1,65 @@
+# ProtoFin unified SPY/TLT comparison: consolidated-repository notes
+
+> Added during consolidation into `bny-capstone` (2026-12-16). The original README follows below, unchanged. **That README is mostly ProtoFin's own README, copied over.** Read this section first. "Repository root" in any document here means this folder, `experiments/protofin-comparison/`.
+
+**Source:** [FarnooshMemari/Temp](https://github.com/FarnooshMemari/Temp), branch **`feature/unified-spytlt-comparison`**, commit `85a83a180a106e3641a2a0da0361a75c8f0f3fa1` (2026-10-30), imported with full history. Temp's `main` holds only a placeholder README that points to this branch. Temp's `gh-pages` (a built site) is preserved as `sources/temp/gh-pages`.
+
+## What this folder is
+
+A staging copy of ProtoFin's `backtest` line (about 90% of files are byte-identical to ProtoFin `61d0dc0`, 2026-10-29), **copied without its history**, plus work that exists only here:
+
+| Only in this folder | Purpose |
+|---|---|
+| `unified_comparison/` | One-month **SPY/TLT** comparison of Static, Deterministic (Stage 2 Ridge), Jev and Committee on a shared evaluator. It uses a common past-only Ω, 36-month sample covariance, prior SPY 50/60/70%, ±20 pp bounds and 5 bp costs, over development months 2019-03…2022-12 only. |
+| `native_backtest/ap3_spytlt/` | SPY/TLT fork of the Causal RAG (AP3) agents. **Never run with a model and never validated.** |
+| `site/unified.html`, `site/data/unified.json` | Five-slot comparison dashboard (Causal RAG slot marked pending) |
+| `CAUSAL_RAG_HARDENING.md`, `BACKTEST.md`, `GITHUB_UPLOAD.md` | Notes on Causal RAG failure handling, the backtest, and upload |
+
+The original authorship of the ProtoFin files is on `sources/protofin/backtest` and `sources/protofin/deterministic-model`. ProtoFin's `level-playing-field` branch has a parallel implementation (`level_playing_field/`) of the same comparison; the two give different results by design. See [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).
+
+## Status
+
+- Comparison implemented, with saved development-window results in `unified_comparison/out/` and `site/data/unified.json`. **Causal RAG pending**: it needs a real model run of `ap3_spytlt` whose reliability gates pass.
+- The development-window numbers are a methods exercise on 46 months. They are not evidence of out-of-sample or financial performance, and the protected test window has not been run.
+
+## Inputs and outputs
+
+- **Inputs:** committed Stage 2 panels in `stage2/data/` (**surprise z-scores derived from the Bloomberg workbook**); saved one-month Jev and Committee signals in `unified_comparison/data/` and `raw/`; pinned price files fetched into `stage2/data/_pinned/` (git-ignored).
+- **Outputs:** `unified_comparison/out/returns_*.csv`, `views_weights_*.csv`, `summary.json`, `site/data/unified.json`.
+
+## Run (from `experiments/protofin-comparison/`)
+
+Verified on 2026-12-16 (Python 3.11):
+
+```bash
+pip install numpy pandas scikit-learn scipy pytest networkx requests jsonschema
+python -m pytest -q unified_comparison/test_level_playing_field.py unified_comparison/test_unified.py \
+  native_backtest/tests/test_ap3_spytlt_hardening.py                  # 19 passed (works before any fetch)
+python stage2/scoring/fetch_pinned_inputs.py --manifest stage2/reproducibility/stage2_data_snapshot_manifest_v3_2026-10-27.json
+python stage2/scoring/fetch_pinned_inputs.py --manifest native_backtest/config/native_data_manifest_v1.json
+python -m unified_comparison.run --grid --mapping both                # ~10 s; reproduced committed outputs to 1.8e-15
+python -m http.server 8000 --directory site                           # open http://localhost:8000/unified.html
+python -m pytest -q mvp/tests/test_dashboard_data.py stage2           # 49 passed; 24 passed, 1 skipped
+```
+
+The first fetch reports one failure, `risk_free_component_pinned`, because its source repository `serorjb/fx_case` no longer exists. The grid still reproduces the committed outputs.
+
+**Not tested here:** `python mvp/run.py fetch|build|check` (`check` needs Playwright), the AP3 agent runs, and the ProtoFin committee commands in the README below (OpenAI).
+
+## Tests
+
+Full `native_backtest/tests`: **164 passed, 5 failed, 12 skipped**, the same as in the original Temp branch. The failures: `RELEASE_MANIFEST.sha256` was never copied from ProtoFin `backtest` (2 tests); mediator inputs from `native_backtest/config/ap3_mediator_manifest_v*.json` were not fetched (1); two tests assert bit-exact `0.0` and see differences around 4e-17 (2).
+
+## Limitations
+
+- `deterministic-model/deterministic_data1.xlsx` (Bloomberg) was removed from the current files in this repository and is git-ignored; it remains in older commits.
+- Duplicate code: everything outside the "only in this folder" table duplicates ProtoFin's `backtest` line. `native_backtest/vendor/` holds byte-identical copies of CauseTrace, causal-rag-mvp and parts of two ProtoFin branches. Seven links in vendored READMEs point to files that were not vendored.
+- `.github/workflows/` (weekday signal build, branch CI) does not run from this subfolder.
+
+---
+
+<!-- Original README from FarnooshMemari/Temp@85a83a1 follows. -->
+
 # Protofin
 
 The unified one-month SPY/TLT comparison is documented in

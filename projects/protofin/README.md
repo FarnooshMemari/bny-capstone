@@ -1,3 +1,86 @@
+# ProtoFin: consolidated-repository notes
+
+> Added during consolidation into `bny-capstone` (2026-12-16). The original README follows below, unchanged. Where it says "repository root", read this folder, `projects/protofin/`.
+
+**Source:** [androidilicious/protofin](https://github.com/androidilicious/protofin), branch `main`, commit `e7cd79d8d7fbf267fd5ba327f82b1e30cf038d03` (2026-12-16), imported with full history. Other branches with unmerged work (`backtest`, `level-playing-field`, `decision-support`, `approach-2`, `deterministic-model`, …) are kept as `sources/protofin/<branch>`; see [docs/REPOSITORY_SOURCES.md](../../docs/REPOSITORY_SOURCES.md).
+
+## Purpose and scope
+
+ProtoFin is the team's main prototype for the Duke × BNY CIO Office project. `main` contains three generations of work:
+
+| Part | Direction | What it does | Entry points |
+|---|---|---|---|
+| **Committee allocator** (Sept 2026) | Earlier | Two LLM personas give macro views, a CIO persona synthesises them, and Black-Litterman with a constrained optimizer sets a SPY/TLT split. | `server.py` (Flask dashboard), `committee.py`, `allocation.py`, `signals.py`, `macro_indexes.py`, `news_pipeline.py`, `scripts/build_signals.py`, `research/backtest.py`, `site/` |
+| **Deterministic model** (Oct–Nov 2026, merged via PRs #2 and #3) | Earlier | A rule-based macro-surprise and Ridge allocation MVP built from a Bloomberg economic-release workbook. | `deterministic-model/deterministic_mvp/src/deterministic_mvp.py`, `research_backtest.py` |
+| **Signal harness and desk alert** (2026-11-19 to 2026-12-04) | **Newer** | Each weekday it estimates the **size** (not the direction) of the next 10-year Treasury yield move, compares it with an alert line, and writes a checked brief and a hash-chained record. | `harness/run.py`, `harness/desk.py`, `harness/record.py`, `config/desk.json`, `desk-ui/` → `site/desk/`; docs: [docs/ALERT_SYSTEM.md](docs/ALERT_SYSTEM.md) |
+
+## Status
+
+- **Desk alert and harness:** working prototype. Unit tests pass, and dry runs against live public sources completed on 2026-12-16. The alert thresholds in `config/desk.json` are **placeholders**; the desk is meant to set them. Two live forecasts had been issued by then and none scored yet.
+- **Committee allocator:** runs locally with an OpenAI key; the public site replays saved runs. Not re-run here (paid API).
+- **Deterministic model:** needs the restricted Bloomberg workbook, which was removed from this folder (see below). Its tests are already broken on upstream `main`.
+- Backtest numbers quoted in the docs below were produced by the source team and were not re-derived during consolidation.
+
+## Inputs and outputs
+
+- **Inputs:** yfinance prices; Economic Policy Uncertainty and Geopolitical Risk indexes; FOMC statements; FRED series; Yahoo MOVE (used in memory, not stored); Kalshi Fed-meeting markets; OpenAI (committee only); the Bloomberg workbook (deterministic model only).
+- **Committed outputs you can inspect without running anything:** `site/data/signals.json` (latest committee inputs and replies), `site/data/runs/*.json` (saved committee runs), `site/data/desk/` (desk records and page data), `data/store/` (dated harness readings), `research/out/` (backtest summaries), `deterministic-model/deterministic_mvp/outputs/`.
+
+## Setup and run (from `projects/protofin/`)
+
+Verified on 2026-12-16 (Python 3.12, Node 26):
+
+```bash
+pip install "numpy>=1.26" "pandas>=2.1" "xlrd>=2.0.1"   # the harness and desk need only these
+python -m unittest discover -s tests                   # 85 tests pass
+python -m harness.run --dry-run --strict               # live public sources, writes nothing
+python -m harness.desk --dry-run                       # full desk run in a temp folder, writes nothing
+node desk-ui/scripts/verify-chain.mjs                  # "chain ok"
+cd desk-ui && npm ci && npm run build                  # output matches committed ../site/desk
+python -m http.server 8000 --directory site            # static site with saved data; open /desk/
+```
+
+Sample dry-run output (2026-12-16):
+
+```
+10-year yield jump: score 25 (range 17 to 33, low) as of 2026-12-15, 4 of 4 signals
+backtest month: 130 calls, errors 3.7% against the plain guess (rising 13.1, falling -11.7)
+checker: caught 16 of 16 bad briefs
+```
+
+**Not tested here** (paid API or large download). Commands are as documented upstream:
+
+```bash
+pip install -r requirements.txt && cp .env.example .env     # needs OPENAI_API_KEY
+python news_pipeline.py --backfill                          # ~500 MB model download
+python server.py                                            # committee dashboard, http://127.0.0.1:5000
+python -m harness.desk                                      # writes a real record; DESK_LLM=1 lets an LLM draft the brief
+```
+
+Deterministic model (needs the restricted workbook placed at `deterministic-model/`):
+
+```bash
+cd deterministic-model/deterministic_mvp && pip install -r requirements.txt
+python src/deterministic_mvp.py --workbook "../deterministic_data2 - Oct26.xlsx" --supplemental supplemental_monthly.csv --output-dir outputs
+python -m pytest tests     # also needs ../deterministic_data1.xlsx (see Limitations)
+```
+
+## Tests
+
+`tests/` (harness, desk, agents) runs with `python -m unittest discover -s tests`. `deterministic-model/deterministic_mvp/tests/` needs both Bloomberg workbooks.
+
+## Limitations and missing prerequisites
+
+- **Bloomberg workbooks removed from the current files.** `deterministic-model/deterministic_data2 - Oct26.xlsx` was deleted in this repository and is git-ignored; it is still in older commits. Obtain it from the team's restricted SharePoint.
+- **Deterministic tests are broken upstream:** 9 of 16 need `deterministic_data1.xlsx`, which upstream deleted on 2026-11-04. All 16 pass when both workbooks are present.
+- **Automation is off here.** `.github/workflows/build-signals.yml` (weekday cron that commits as protofin-bot and can publish to Cloudflare) does not run from this subfolder, and Actions is disabled for the repository. The live site is still published from the original repository.
+- **Provenance stamps:** `harness/desk.py` records `git rev-parse --short HEAD`. Inside this repository that is a `bny-capstone` commit, not a ProtoFin commit.
+- The desk alert does not forecast direction or recommend trades (see [docs/ALERT_SYSTEM.md](docs/ALERT_SYSTEM.md)).
+
+---
+
+<!-- Original README from androidilicious/protofin@e7cd79d follows. -->
+
 # Protofin
 
 An AI investment committee inside a rule-based allocator. Two large-language-model personas give independent views on the macro picture, a CIO persona synthesises them, and Black-Litterman plus a constrained optimizer turn that into a stock/bond split. Every step is measurable, every input has full point-in-time history, and the public demo runs entirely in the browser with no API key anywhere.

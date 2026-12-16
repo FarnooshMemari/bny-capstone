@@ -1,3 +1,48 @@
+# Causal RAG demo: consolidated-repository notes
+
+> Added during consolidation into `bny-capstone` (2026-12-16). The original README follows below, unchanged. Its paths are relative to this folder, `demos/causal-rag-demo/`.
+
+**Source:** [FarnooshMemari/causal-rag-demo](https://github.com/FarnooshMemari/causal-rag-demo), branch **`research-benchmarks`**, commit `82939129458cc4a67eeb4c4eca91f793e6375be7` (2026-10-15), imported with full history. The repository's default branch `main` (`5ec2a75`, the first "recorded evidence demo", 4 files) is an ancestor of this commit. **The live GitHub Pages site at farnooshmemari.github.io/causal-rag-demo is published from `main`, so it shows that older version**, not this folder. `demos/causal-rag-demo-preview/` is the published copy of this version.
+
+## What it is
+
+1. **A static research viewer** (`index.html`, `main.js`, `explorer.js`, `style.css`) with tabs Overview, BNY Case Study, Benchmarks and Guide. It **only displays saved results** from `results.json` and `artifacts/*.json`. There is no backend and no model call.
+2. **An offline pipeline** (`pipeline/`): the causal-rag-mvp code (127 files identical to `experiments/causal-rag-mvp`) extended with a three-method comparison (ordinary, multi-query and graph-guided retrieval), a lexical causal-evidence validator, and FinCausal 2026 / AVeriTeC benchmark adapters.
+
+## Status
+
+The viewer works from saved results. BNY three-method results come from one event and one repeat, with no gold labels. Benchmark runs are small development samples (n=12 each), are descriptive only, and full-split runs were not executed (per the README below).
+
+## View it (from `demos/causal-rag-demo/`)
+
+Verified on 2026-12-16. All local assets load:
+
+```bash
+python -m http.server 8000        # open http://localhost:8000
+```
+
+## Pipeline (from `demos/causal-rag-demo/pipeline/`)
+
+Verified on 2026-12-16 (Python 3.12, no model calls):
+
+```bash
+pip install -r requirements.txt
+export PYTHONPATH=src CRAG_MAX_LLM_CALLS=0
+python -m pytest -q tests          # 45 passed
+python -m crag.cli smoke           # synthetic fixtures, heuristic backend; output is NOT a result
+python -m crag.cli bny-review      # re-validates the saved demo; only changes the reviewed_utc timestamp
+```
+
+**Not tested here:** `bench-download` (dataset downloads, CC BY-NC licences), `bench-run`, `bny-run` and `bny-poc` (LLM calls, default `claude` CLI; `bny-poc` costs about $0.11 per the README).
+
+## Limitations
+
+See the README below. The validator's BNY rules were written after seeing the E1/E5 failures. Small samples cannot show that any method is better. `pipeline/` has no `data/raw/`; the extracted corpus text it needs is included.
+
+---
+
+<!-- Original README from FarnooshMemari/causal-rag-demo@8293912 (research-benchmarks) follows. -->
+
 # Causal RAG: research viewer + offline pipeline
 
 **Question:** does causal-graph structure improve evidence retrieval, verification and multi-step reasoning compared with ordinary and multi-query RAG?

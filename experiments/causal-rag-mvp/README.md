@@ -1,3 +1,41 @@
+# Causal RAG feasibility MVP: consolidated-repository notes
+
+> Added during consolidation into `bny-capstone` (2026-12-16). The original README follows below, unchanged. Its `cd causal-rag-mvp` means `cd experiments/causal-rag-mvp` here.
+
+**Source:** [FarnooshMemari/causal-rag-mvp](https://github.com/FarnooshMemari/causal-rag-mvp) (private), branch `main` (the only branch), commit `389f826bd86dc5b91f30783b0992139d350c9ffc` (2026-10-06), imported with full history.
+
+## Purpose, status and place in the project
+
+The first Causal RAG experiment (early October 2026). Can a predefined economic graph guide point-in-time evidence retrieval and produce traceable edge assessments, for **one event** (July 2023 retail sales)? It is complete as a frozen feasibility study. Labels are model-provisional and have not had human review.
+
+The same code continues in two other places: `demos/causal-rag-demo/pipeline/`, an extended copy that adds benchmark experiments, and a 13-file vendored subset inside `experiments/protofin-comparison/native_backtest/vendor/`. Use **this folder** to reproduce the original study.
+
+## Inputs and outputs
+
+- **Inputs (all committed):** `config/` (event, graph, sources, references), `data/raw/` (downloaded documents with fetch metadata), `data/corpus/`, `cache/llm*/` (every LLM request and response).
+- **Outputs:** `outputs/retrieval.json`, `assessments.json`, `metrics.json`, `comparison.md` (side-by-side report), `report/MEETING_REPORT.md`.
+
+## Run (from `experiments/causal-rag-mvp/`)
+
+Verified on 2026-12-16 (Python 3.12). This reproduces every committed output **byte-identical** with zero model calls:
+
+```bash
+pip install -r requirements.txt
+export PYTHONPATH=src CRAG_MAX_LLM_CALLS=0        # a cache miss stops instead of calling a model
+for s in retrieve assess evaluate report; do python -m crag.cli $s; done
+python -m pytest -q tests                          # 17 passed (the README below says 9; test_v2_e1.py was added later)
+```
+
+**Not tested here:** `verify-refs` and `fetch` (and so `all`), which re-query Crossref and re-download sources, and any uncached LLM call (default provider: the `claude` CLI; costs money).
+
+## Limitations
+
+See the Limitations section below: one event, provisional labels, hindsight not removable from the LLM, labels describe evidence rather than causation. `data/raw/consensus/cnbc.html` is a saved third-party page; it contains CNBC's own public front-end key, which is not a project credential.
+
+---
+
+<!-- Original README from FarnooshMemari/causal-rag-mvp@389f826 follows. -->
+
 # Causal RAG feasibility MVP: graph-guided point-in-time evidence retrieval
 
 Duke × BNY macro-financial portfolio intelligence capstone. This project tests one question: **can a predefined economic graph guide the retrieval of point-in-time evidence and produce traceable, structured assessments of transmission pathways?** It does not test causal identification, trading performance, or portfolio optimisation. No asset-return data is used anywhere.

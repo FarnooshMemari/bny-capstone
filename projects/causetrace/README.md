@@ -1,3 +1,50 @@
+# CauseTrace: consolidated-repository notes
+
+> Added during consolidation into `bny-capstone` (2026-12-16). The original README follows below, unchanged. Paths are relative to this folder, `projects/causetrace/`.
+
+**Source:** [claireoh-duke/CauseTrace](https://github.com/claireoh-duke/CauseTrace), branch `main` (the only branch), commit `82abe0ac1f816cff4b5c51a9c23fb5bd3dfab267` (2026-10-18), imported with full history (2 commits by claireoh-duke).
+
+## Purpose and scope
+
+An interactive Causal Graph RAG explorer. You ask an economics question, confirm the concepts, and CauseTrace retrieves candidate cause→effect paths from research-derived claims (Garg & Fetzer, *Causal Claims in Economics*). You can inspect the paper records behind each edge, and a local LLM can write an explanation that cites checked record IDs. Retrieved paths are candidate research connections, **not validated causal relationships**.
+
+## Status
+
+- Code complete for the prototype. Unit tests pass (53, on synthetic data). The frontend builds.
+- **A fresh clone cannot run the app**: the claims table and FAISS index are not distributed. You build them yourself.
+- This exact commit is also used by `projects/causal-rag` and ProtoFin's AP3 agents through a byte-identical vendored copy (see [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md)).
+
+## Inputs and outputs
+
+- **Inputs (not included):** `data/macro_claims.parquet` (~14 MB) and `indexes/kg_nodes.json` with `indexes/kg_bge_m3.faiss` (~1.7 GB), built by `notebooks/build_index.ipynb` from the [original data](https://github.com/prashgarg/CausalClaimsInEconomics), which has no published licence. You also need the BGE-M3 embedding model and Ollama with `qwen3:4b`.
+- **Outputs:** interactive UI (backend `api.py` on :8000, frontend on :5173). Saved evaluation results are in `evaluation/`: `evaluation_report.md`, `evidence_audit_summary.md`, CSV metrics and charts. They can be read without running anything.
+
+## Main files
+
+`api.py` (FastAPI app) · `causetrace/` (`graph.py`, `paths.py`, `evidence.py`, `explain.py`, `encoder.py`, `llm.py`, `config.py`) · `frontend/` (React + Cytoscape) · `run_causetrace.sh` (start/stop/status) · `notebooks/build_index.ipynb` · `docs/TECHNICAL_GUIDE.md`.
+
+## Setup, run and tests (from `projects/causetrace/`)
+
+Verified on 2026-12-16 (Python 3.12; the original documents Python 3.9):
+
+```bash
+pip install pandas pyarrow networkx fastapi httpx pydantic pytest torch==2.8.0 faiss-cpu==1.13.0
+python -m pytest -q tests            # 53 passed (test_stage1/4 import torch and faiss; FlagEmbedding is not needed)
+cd frontend && npm ci && npm run build
+```
+
+**Not tested here** (needs the data, index and models above): `pip install -r requirements.txt`, `ollama pull qwen3:4b`, `./run_causetrace.sh start`, then open http://127.0.0.1:5173.
+
+## Limitations
+
+- The data and index must be rebuilt locally. Embedding 410k nodes takes a long time on a laptop.
+- The evaluation covers five questions. Citation checks confirm that records are associated, not that they are semantically accurate or causally valid (stated in the original README).
+- `run_causetrace.sh` expects `.venv/` inside this folder.
+
+---
+
+<!-- Original README from claireoh-duke/CauseTrace@82abe0a follows. -->
+
 # CauseTrace
 
 **Exploring Economic Causality Through Explainable AI**
