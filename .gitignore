@@ -1,0 +1,4 @@
+# Root-level ignores for the consolidated repository. Each component keeps its own .gitignore.
+.DS_Store
+.env
+**/.env
